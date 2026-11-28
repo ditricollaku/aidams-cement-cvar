@@ -1,9 +1,9 @@
 scenario,diversification_tier,n_companies,n_stranded,median_cvar_ev_pct,pure_play_median_cvar_ev_pct,median_ebitda_risk_2030_pct,median_peak_ebitda_risk_pct,hhi_cvar_spearman_rho,hhi_cvar_spearman_pval
-Current Policies,Diversified Multinational,9,0,11.37,12.88,9.08,13.47,-0.31,0.22
-Current Policies,Regionally Concentrated,9,0,2.32,0.46,3.11,3.89,-0.31,0.22
-Delayed transition,Diversified Multinational,9,0,51.87,57.54,9.48,100.66,0.07,0.79
+Current Policies,Diversified Multinational,9,0,12.14,13.64,9.94,13.47,-0.33,0.17
+Current Policies,Regionally Concentrated,9,0,2.32,0.46,3.11,3.89,-0.33,0.17
+Delayed transition,Diversified Multinational,9,0,52.7,58.58,10.52,100.66,0.07,0.79
 Delayed transition,Regionally Concentrated,9,2,20.21,20.21,3.47,123.76,0.07,0.79
-Net Zero 2050,Diversified Multinational,9,6,100.0,100.0,123.28,199.17,-0.13,0.61
+Net Zero 2050,Diversified Multinational,9,6,100.0,100.0,128.62,199.17,-0.13,0.61
 Net Zero 2050,Regionally Concentrated,9,4,50.93,48.57,60.6,223.23,-0.13,0.61
-Fragmented World,Diversified Multinational,9,0,15.38,17.14,9.08,25.84,-0.24,0.34
+Fragmented World,Diversified Multinational,9,0,16.15,18.4,9.94,25.84,-0.24,0.34
 Fragmented World,Regionally Concentrated,9,0,3.49,3.49,3.11,15.0,-0.24,0.34

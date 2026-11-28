@@ -1,6 +1,6 @@
 driver,median_portfolio_cvar_pct,p05_pct,p95_pct,interval_width_90_pct,rel_half_width
-All Inputs Varying (Joint MC),46.61,37.14,56.81,19.66,0.21
-"Pass-Through Rate Only (shift ~ Tri[-0.25, 0, +0.25] on regional rate, per firm)",46.02,39.62,51.61,12.0,0.13
-"Carbon Price Multiplier Only (Tri[0.75, 1.00, 1.30], per bloc)",46.66,41.47,51.23,9.76,0.1
-"Emissions / Utilization Only (Tri[0.85, 1.00, 1.20], per firm)",46.64,44.24,48.96,4.72,0.05
-"Discount Rate / WACC Only (N(0, 1.2%), common shock)",46.17,39.65,52.84,13.19,0.14
+All Inputs Varying (Joint MC),47.07,37.5,57.25,19.75,0.21
+"Pass-Through Rate Only (shift ~ Tri[-0.25, 0, +0.25] on regional rate, per firm)",46.48,39.96,52.22,12.26,0.13
+"Carbon Price Multiplier Only (Tri[0.75, 1.00, 1.30], per bloc)",47.14,41.88,51.75,9.87,0.1
+"Emissions / Utilization Only (Tri[0.85, 1.00, 1.20], per firm)",47.11,44.68,49.46,4.78,0.05
+"Discount Rate / WACC Only (N(0, 1.2%), common shock)",46.64,40.09,53.34,13.25,0.14

@@ -1,181 +1,181 @@
 carbon_price_usd,free_allocation,company,diversification_tier,climate_var_ev_pct,climate_var_ev_pct_uncapped,ebitda_at_risk_2030_pct,stranded
 50,Current-policy free allocation,Ambuja Cements,Regionally Concentrated,7.602205738023003,7.602205738023003,14.688710011210034,False
 50,Current-policy free allocation,Anhui Conch,Regionally Concentrated,70.16275406938452,70.16275406938452,30.938749302074527,False
-50,Current-policy free allocation,Buzzi,Diversified Multinational,22.98838026160496,22.98838026160496,18.5457676789953,False
-50,Current-policy free allocation,CEMEX,Diversified Multinational,16.376758058574797,16.376758058574797,11.452571941521956,False
+50,Current-policy free allocation,Buzzi,Diversified Multinational,24.244113562246326,24.244113562246326,19.779624095611748,False
+50,Current-policy free allocation,CEMEX,Diversified Multinational,16.636571596518706,16.636571596518706,11.656545250880423,False
 50,Current-policy free allocation,CNBM,Regionally Concentrated,14.25226385257335,14.25226385257335,13.104007022200383,False
-50,Current-policy free allocation,CRH,Diversified Multinational,2.380155862568043,2.380155862568043,3.070487710012029,False
-50,Current-policy free allocation,Cementir,Diversified Multinational,31.685937759102362,31.685937759102362,25.459817199090768,False
+50,Current-policy free allocation,CRH,Diversified Multinational,2.5260939250190817,2.5260939250190817,3.2722098529310863,False
+50,Current-policy free allocation,Cementir,Diversified Multinational,32.72087643071433,32.72087643071433,26.49448853098455,False
 50,Current-policy free allocation,Dalmia Bharat,Regionally Concentrated,7.522896504287955,7.522896504287955,10.349471225105797,False
-50,Current-policy free allocation,Heidelberg Materials,Diversified Multinational,10.282927273950522,10.282927273950522,12.006471036572993,False
-50,Current-policy free allocation,Holcim,Diversified Multinational,9.535339534951882,9.535339534951882,18.377151663079783,False
+50,Current-policy free allocation,Heidelberg Materials,Diversified Multinational,10.733239906699962,10.733239906699962,12.629265020668472,False
+50,Current-policy free allocation,Holcim,Diversified Multinational,9.83517316804642,9.83517316804642,19.134684887705728,False
 50,Current-policy free allocation,Huaxin Cement,Regionally Concentrated,39.522837671843455,39.522837671843455,18.636474060422035,False
 50,Current-policy free allocation,Semen Indonesia,Regionally Concentrated,100.0,262.65625719422843,113.26930047181598,True
 50,Current-policy free allocation,Shree Cement,Regionally Concentrated,4.898032855450552,4.898032855450552,10.519073738046455,False
 50,Current-policy free allocation,Siam Cement,Regionally Concentrated,12.061825350527965,12.061825350527965,17.43989210436319,False
 50,Current-policy free allocation,Taiheiyo Cement,Diversified Multinational,32.14668932852168,32.14668932852168,21.13441123929684,False
-50,Current-policy free allocation,Titan Cement,Diversified Multinational,22.664872541243362,22.664872541243362,20.388153388752364,False
+50,Current-policy free allocation,Titan Cement,Diversified Multinational,23.113755448263923,23.113755448263923,20.912949383223626,False
 50,Current-policy free allocation,UltraTech Cement,Regionally Concentrated,5.997341136274642,5.997341136274642,14.302834823998927,False
-50,Current-policy free allocation,Vicat,Diversified Multinational,24.638408691826402,24.638408691826402,16.461651710715106,False
+50,Current-policy free allocation,Vicat,Diversified Multinational,25.310842121045457,25.310842121045457,17.069717911308977,False
 50,Strict free allocation,Ambuja Cements,Regionally Concentrated,15.515604629636114,15.515604629636114,26.43967802017807,False
 50,Strict free allocation,Anhui Conch,Regionally Concentrated,100.0,113.24885436181262,44.95125962570284,True
-50,Strict free allocation,Buzzi,Diversified Multinational,24.69070355389609,24.69070355389609,19.59111535050786,False
-50,Strict free allocation,CEMEX,Diversified Multinational,18.031292026716763,18.031292026716763,12.266408963163371,False
+50,Strict free allocation,Buzzi,Diversified Multinational,25.946436854537456,25.946436854537456,20.824971767124307,False
+50,Strict free allocation,CEMEX,Diversified Multinational,18.291105564660672,18.291105564660672,12.470382272521839,False
 50,Strict free allocation,CNBM,Regionally Concentrated,24.599638208179595,24.599638208179595,20.236538019560058,False
-50,Strict free allocation,CRH,Diversified Multinational,2.6112712030955247,2.6112712030955247,3.2989476376227183,False
-50,Strict free allocation,Cementir,Diversified Multinational,34.476171491488465,34.476171491488465,27.1186176955019,False
+50,Strict free allocation,CRH,Diversified Multinational,2.7572092655465634,2.7572092655465634,3.5006697805417755,False
+50,Strict free allocation,Cementir,Diversified Multinational,35.51111016310043,35.51111016310043,28.153289027395687,False
 50,Strict free allocation,Dalmia Bharat,Regionally Concentrated,15.441988100671045,15.441988100671045,18.62904820519044,False
-50,Strict free allocation,Heidelberg Materials,Diversified Multinational,11.799818676839637,11.799818676839637,13.324756779891139,False
-50,Strict free allocation,Holcim,Diversified Multinational,10.492870125657982,10.492870125657982,19.71059411854182,False
+50,Strict free allocation,Heidelberg Materials,Diversified Multinational,12.250131309589081,12.250131309589081,13.947550763986618,False
+50,Strict free allocation,Holcim,Diversified Multinational,10.792703758752522,10.792703758752522,20.468127343167758,False
 50,Strict free allocation,Huaxin Cement,Regionally Concentrated,60.08705903016891,60.08705903016891,25.674607610513956,False
 50,Strict free allocation,Semen Indonesia,Regionally Concentrated,100.0,293.01637757359504,122.21161366695931,True
 50,Strict free allocation,Shree Cement,Regionally Concentrated,8.20044836872639,8.20044836872639,15.748343531780606,False
 50,Strict free allocation,Siam Cement,Regionally Concentrated,13.456037213396812,13.456037213396812,18.816725691549756,False
 50,Strict free allocation,Taiheiyo Cement,Diversified Multinational,35.86248642483949,35.86248642483949,22.80291738976764,False
-50,Strict free allocation,Titan Cement,Diversified Multinational,24.89589602322478,24.89589602322478,21.819619747229105,False
+50,Strict free allocation,Titan Cement,Diversified Multinational,25.34477893024534,25.34477893024534,22.344415741700367,False
 50,Strict free allocation,UltraTech Cement,Regionally Concentrated,11.961329388709494,11.961329388709494,25.14162843829474,False
-50,Strict free allocation,Vicat,Diversified Multinational,28.64100388666493,28.64100388666493,18.37225823821989,False
+50,Strict free allocation,Vicat,Diversified Multinational,29.313437315883988,29.313437315883988,18.980324438813764,False
 75,Current-policy free allocation,Ambuja Cements,Regionally Concentrated,11.4033086070345,11.4033086070345,22.033065016815055,False
 75,Current-policy free allocation,Anhui Conch,Regionally Concentrated,100.0,105.2441311040768,46.4081239531118,True
-75,Current-policy free allocation,Buzzi,Diversified Multinational,34.48257039240744,34.48257039240744,27.818651518492953,False
-75,Current-policy free allocation,CEMEX,Diversified Multinational,24.565137087862187,24.565137087862187,17.178857912282933,False
+75,Current-policy free allocation,Buzzi,Diversified Multinational,36.36617034336949,36.36617034336949,29.66943614341762,False
+75,Current-policy free allocation,CEMEX,Diversified Multinational,24.954857394778056,24.954857394778056,17.484817876320637,False
 75,Current-policy free allocation,CNBM,Regionally Concentrated,21.378395778860025,21.378395778860025,19.656010533300574,False
-75,Current-policy free allocation,CRH,Diversified Multinational,3.5702337938520654,3.5702337938520654,4.6057315650180435,False
-75,Current-policy free allocation,Cementir,Diversified Multinational,47.528906638653545,47.528906638653545,38.189725798636154,False
+75,Current-policy free allocation,CRH,Diversified Multinational,3.7891408875286223,3.7891408875286223,4.90831477939663,False
+75,Current-policy free allocation,Cementir,Diversified Multinational,49.08131464607148,49.08131464607148,39.74173279647684,False
 75,Current-policy free allocation,Dalmia Bharat,Regionally Concentrated,11.284344756431933,11.284344756431933,15.524206837658696,False
-75,Current-policy free allocation,Heidelberg Materials,Diversified Multinational,15.42439091092578,15.42439091092578,18.009706554859488,False
-75,Current-policy free allocation,Holcim,Diversified Multinational,14.30300930242782,14.30300930242782,27.565727494619676,False
+75,Current-policy free allocation,Heidelberg Materials,Diversified Multinational,16.099859860049943,16.099859860049943,18.94389753100271,False
+75,Current-policy free allocation,Holcim,Diversified Multinational,14.75275975206963,14.75275975206963,28.702027331558586,False
 75,Current-policy free allocation,Huaxin Cement,Regionally Concentrated,59.28425650776518,59.28425650776518,27.954711090633047,False
 75,Current-policy free allocation,Semen Indonesia,Regionally Concentrated,100.0,393.9843857913426,169.90395070772396,True
 75,Current-policy free allocation,Shree Cement,Regionally Concentrated,7.347049283175829,7.347049283175829,15.778610607069682,False
 75,Current-policy free allocation,Siam Cement,Regionally Concentrated,18.092738025791945,18.092738025791945,26.159838156544787,False
 75,Current-policy free allocation,Taiheiyo Cement,Diversified Multinational,48.22003399278254,48.22003399278254,31.701616858945265,False
-75,Current-policy free allocation,Titan Cement,Diversified Multinational,33.99730881186504,33.99730881186504,30.582230083128547,False
+75,Current-policy free allocation,Titan Cement,Diversified Multinational,34.67063317239589,34.67063317239589,31.369424074835443,False
 75,Current-policy free allocation,UltraTech Cement,Regionally Concentrated,8.996011704411963,8.996011704411963,21.454252235998393,False
-75,Current-policy free allocation,Vicat,Diversified Multinational,36.957613037739605,36.957613037739605,24.692477566072657,False
+75,Current-policy free allocation,Vicat,Diversified Multinational,37.96626318156819,37.96626318156819,25.604576866963466,False
 75,Strict free allocation,Ambuja Cements,Regionally Concentrated,23.27340694445417,23.27340694445417,39.659517030267104,False
 75,Strict free allocation,Anhui Conch,Regionally Concentrated,100.0,169.87328154271896,67.42688943855424,True
-75,Strict free allocation,Buzzi,Diversified Multinational,37.036055330844135,37.036055330844135,29.386673025761795,False
-75,Strict free allocation,CEMEX,Diversified Multinational,27.046938040075144,27.046938040075144,18.399613444745057,False
+75,Strict free allocation,Buzzi,Diversified Multinational,38.91965528180618,38.91965528180618,31.237457650686466,False
+75,Strict free allocation,CEMEX,Diversified Multinational,27.43665834699101,27.43665834699101,18.705573408782758,False
 75,Strict free allocation,CNBM,Regionally Concentrated,36.89945731226939,36.89945731226939,30.354807029340076,False
-75,Strict free allocation,CRH,Diversified Multinational,3.916906804643287,3.916906804643287,4.948421456434077,False
-75,Strict free allocation,Cementir,Diversified Multinational,51.714257237232694,51.714257237232694,40.67792654325285,False
+75,Strict free allocation,CRH,Diversified Multinational,4.135813898319845,4.135813898319845,5.251004670812663,False
+75,Strict free allocation,Cementir,Diversified Multinational,53.266665244650646,53.266665244650646,42.22993354109353,False
 75,Strict free allocation,Dalmia Bharat,Regionally Concentrated,23.162982151006567,23.162982151006567,27.943572307785665,False
-75,Strict free allocation,Heidelberg Materials,Diversified Multinational,17.699728015259453,17.699728015259453,19.98713516983671,False
-75,Strict free allocation,Holcim,Diversified Multinational,15.739305188486973,15.739305188486973,29.565891177812723,False
+75,Strict free allocation,Heidelberg Materials,Diversified Multinational,18.37519696438362,18.37519696438362,20.92132614597993,False
+75,Strict free allocation,Holcim,Diversified Multinational,16.18905563812878,16.18905563812878,30.702191014751637,False
 75,Strict free allocation,Huaxin Cement,Regionally Concentrated,90.13058854525333,90.13058854525333,38.51191141577093,False
 75,Strict free allocation,Semen Indonesia,Regionally Concentrated,100.0,439.5245663603925,183.31742050043897,True
 75,Strict free allocation,Shree Cement,Regionally Concentrated,12.30067255308958,12.30067255308958,23.6225152976709,False
 75,Strict free allocation,Siam Cement,Regionally Concentrated,20.184055820095217,20.184055820095217,28.22508853732463,False
 75,Strict free allocation,Taiheiyo Cement,Diversified Multinational,53.79372963725923,53.79372963725923,34.20437608465146,False
-75,Strict free allocation,Titan Cement,Diversified Multinational,37.34384403483717,37.34384403483717,32.72942962084366,False
+75,Strict free allocation,Titan Cement,Diversified Multinational,38.01716839536801,38.01716839536801,33.51662361255055,False
 75,Strict free allocation,UltraTech Cement,Regionally Concentrated,17.94199408306424,17.94199408306424,37.71244265744212,False
-75,Strict free allocation,Vicat,Diversified Multinational,42.961505829997385,42.961505829997385,27.558387357329835,False
+75,Strict free allocation,Vicat,Diversified Multinational,43.970155973825975,43.970155973825975,28.470486658220647,False
 100,Current-policy free allocation,Ambuja Cements,Regionally Concentrated,15.204411476046007,15.204411476046007,29.37742002242007,False
 100,Current-policy free allocation,Anhui Conch,Regionally Concentrated,100.0,140.32550813876904,61.877498604149054,True
-100,Current-policy free allocation,Buzzi,Diversified Multinational,45.97676052320992,45.97676052320992,37.0915353579906,False
-100,Current-policy free allocation,CEMEX,Diversified Multinational,32.753516117149594,32.753516117149594,22.905143883043912,False
+100,Current-policy free allocation,Buzzi,Diversified Multinational,48.48822712449265,48.48822712449265,39.559248191223496,False
+100,Current-policy free allocation,CEMEX,Diversified Multinational,33.27314319303741,33.27314319303741,23.313090501760847,False
 100,Current-policy free allocation,CNBM,Regionally Concentrated,28.5045277051467,28.5045277051467,26.208014044400766,False
-100,Current-policy free allocation,CRH,Diversified Multinational,4.760311725136086,4.760311725136086,6.140975420024058,False
-100,Current-policy free allocation,Cementir,Diversified Multinational,63.371875518204725,63.371875518204725,50.919634398181536,False
+100,Current-policy free allocation,CRH,Diversified Multinational,5.052187850038163,5.052187850038163,6.544419705862173,False
+100,Current-policy free allocation,Cementir,Diversified Multinational,65.44175286142865,65.44175286142865,52.9889770619691,False
 100,Current-policy free allocation,Dalmia Bharat,Regionally Concentrated,15.04579300857591,15.04579300857591,20.698942450211593,False
-100,Current-policy free allocation,Heidelberg Materials,Diversified Multinational,20.565854547901044,20.565854547901044,24.012942073145986,False
-100,Current-policy free allocation,Holcim,Diversified Multinational,19.070679069903765,19.070679069903765,36.754303326159565,False
+100,Current-policy free allocation,Heidelberg Materials,Diversified Multinational,21.466479813399925,21.466479813399925,25.258530041336943,False
+100,Current-policy free allocation,Holcim,Diversified Multinational,19.67034633609284,19.67034633609284,38.269369775411455,False
 100,Current-policy free allocation,Huaxin Cement,Regionally Concentrated,79.04567534368691,79.04567534368691,37.27294812084407,False
 100,Current-policy free allocation,Semen Indonesia,Regionally Concentrated,100.0,525.3125143884569,226.53860094363196,True
 100,Current-policy free allocation,Shree Cement,Regionally Concentrated,9.796065710901104,9.796065710901104,21.03814747609291,False
 100,Current-policy free allocation,Siam Cement,Regionally Concentrated,24.12365070105593,24.12365070105593,34.87978420872638,False
 100,Current-policy free allocation,Taiheiyo Cement,Diversified Multinational,64.29337865704336,64.29337865704336,42.26882247859368,False
-100,Current-policy free allocation,Titan Cement,Diversified Multinational,45.329745082486724,45.329745082486724,40.77630677750473,False
+100,Current-policy free allocation,Titan Cement,Diversified Multinational,46.227510896527846,46.227510896527846,41.82589876644725,False
 100,Current-policy free allocation,UltraTech Cement,Regionally Concentrated,11.994682272549284,11.994682272549284,28.605669647997853,False
-100,Current-policy free allocation,Vicat,Diversified Multinational,49.276817383652805,49.276817383652805,32.92330342143021,False
+100,Current-policy free allocation,Vicat,Diversified Multinational,50.621684242090915,50.621684242090915,34.139435822617955,False
 100,Strict free allocation,Ambuja Cements,Regionally Concentrated,31.031209259272227,31.031209259272227,52.87935604035614,False
 100,Strict free allocation,Anhui Conch,Regionally Concentrated,100.0,226.49770872362524,89.90251925140568,True
-100,Strict free allocation,Buzzi,Diversified Multinational,49.38140710779218,49.38140710779218,39.18223070101572,False
-100,Strict free allocation,CEMEX,Diversified Multinational,36.062584053433525,36.062584053433525,24.532817926326743,False
+100,Strict free allocation,Buzzi,Diversified Multinational,51.89287370907491,51.89287370907491,41.649943534248614,False
+100,Strict free allocation,CEMEX,Diversified Multinational,36.582211129321344,36.582211129321344,24.940764545043677,False
 100,Strict free allocation,CNBM,Regionally Concentrated,49.19927641635919,49.19927641635919,40.473076039120116,False
-100,Strict free allocation,CRH,Diversified Multinational,5.2225424061910495,5.2225424061910495,6.5978952752454365,False
-100,Strict free allocation,Cementir,Diversified Multinational,68.95234298297693,68.95234298297693,54.2372353910038,False
+100,Strict free allocation,CRH,Diversified Multinational,5.514418531093127,5.514418531093127,7.001339561083551,False
+100,Strict free allocation,Cementir,Diversified Multinational,71.02222032620087,71.02222032620087,56.30657805479137,False
 100,Strict free allocation,Dalmia Bharat,Regionally Concentrated,30.88397620134209,30.88397620134209,37.25809641038088,False
-100,Strict free allocation,Heidelberg Materials,Diversified Multinational,23.599637353679274,23.599637353679274,26.649513559782278,False
-100,Strict free allocation,Holcim,Diversified Multinational,20.985740251315963,20.985740251315963,39.42118823708364,False
+100,Strict free allocation,Heidelberg Materials,Diversified Multinational,24.500262619178162,24.500262619178162,27.895101527973235,False
+100,Strict free allocation,Holcim,Diversified Multinational,21.585407517505043,21.585407517505043,40.936254686335516,False
 100,Strict free allocation,Huaxin Cement,Regionally Concentrated,100.0,120.17411806033782,51.34921522102791,True
 100,Strict free allocation,Semen Indonesia,Regionally Concentrated,100.0,586.0327551471901,244.42322733391862,True
 100,Strict free allocation,Shree Cement,Regionally Concentrated,16.40089673745278,16.40089673745278,31.49668706356121,False
 100,Strict free allocation,Siam Cement,Regionally Concentrated,26.912074426793623,26.912074426793623,37.63345138309951,False
 100,Strict free allocation,Taiheiyo Cement,Diversified Multinational,71.72497284967898,71.72497284967898,45.60583477953528,False
-100,Strict free allocation,Titan Cement,Diversified Multinational,49.79179204644956,49.79179204644956,43.63923949445821,False
+100,Strict free allocation,Titan Cement,Diversified Multinational,50.68955786049068,50.68955786049068,44.68883148340073,False
 100,Strict free allocation,UltraTech Cement,Regionally Concentrated,23.922658777418988,23.922658777418988,50.28325687658948,False
-100,Strict free allocation,Vicat,Diversified Multinational,57.28200777332986,57.28200777332986,36.74451647643978,False
+100,Strict free allocation,Vicat,Diversified Multinational,58.626874631767976,58.626874631767976,37.96064887762753,False
 125,Current-policy free allocation,Ambuja Cements,Regionally Concentrated,18.337835563256974,18.337835563256974,36.721775028025085,False
 125,Current-policy free allocation,Anhui Conch,Regionally Concentrated,100.0,171.51149981606815,77.34687325518632,True
-125,Current-policy free allocation,Buzzi,Diversified Multinational,56.93734876696856,56.93734876696856,46.36441919748826,False
-125,Current-policy free allocation,CEMEX,Diversified Multinational,40.52197949496031,40.52197949496031,28.631429853804892,False
+125,Current-policy free allocation,Buzzi,Diversified Multinational,60.07668201857195,60.07668201857195,49.44906023902938,False
+125,Current-policy free allocation,CEMEX,Diversified Multinational,41.171513339820095,41.171513339820095,29.141363127201064,False
 125,Current-policy free allocation,CNBM,Regionally Concentrated,34.74447763815199,34.74447763815199,32.76001755550095,False
-125,Current-policy free allocation,CRH,Diversified Multinational,5.890424463965607,5.890424463965607,7.676219275030075,False
-125,Current-policy free allocation,Cementir,Diversified Multinational,78.4579089507944,78.4579089507944,63.649542997726925,False
+125,Current-policy free allocation,CRH,Diversified Multinational,6.255269620093203,6.255269620093203,8.180524632327717,False
+125,Current-policy free allocation,Cementir,Diversified Multinational,81.04525562982431,81.04525562982431,66.2362213274614,False
 125,Current-policy free allocation,Dalmia Bharat,Regionally Concentrated,18.13230375820484,18.13230375820484,25.873678062764494,False
-125,Current-policy free allocation,Heidelberg Materials,Diversified Multinational,25.412831456866492,25.412831456866492,30.01617759143248,False
-125,Current-policy free allocation,Holcim,Diversified Multinational,23.594395897229873,23.594395897229873,45.94287915769945,False
+125,Current-policy free allocation,Heidelberg Materials,Diversified Multinational,26.538613038740092,26.538613038740092,31.573162551671174,False
+125,Current-policy free allocation,Holcim,Diversified Multinational,24.34397997996622,24.34397997996622,47.836712219264314,False
 125,Current-policy free allocation,Huaxin Cement,Regionally Concentrated,96.82749598715942,96.82749598715942,46.59118515105508,False
 125,Current-policy free allocation,Semen Indonesia,Regionally Concentrated,100.0,649.7331600992819,283.17325117953993,True
 125,Current-policy free allocation,Shree Cement,Regionally Concentrated,11.935300720885422,11.935300720885422,26.297684345116135,False
 125,Current-policy free allocation,Siam Cement,Regionally Concentrated,29.83735466758327,29.83735466758327,43.59973026090798,False
 125,Current-policy free allocation,Taiheiyo Cement,Diversified Multinational,79.52131149384712,79.52131149384712,52.83602809824209,False
-125,Current-policy free allocation,Titan Cement,Diversified Multinational,56.09322410413192,56.09322410413192,50.970383471880915,False
+125,Current-policy free allocation,Titan Cement,Diversified Multinational,57.21543137168334,57.21543137168334,52.28237345805907,False
 125,Current-policy free allocation,UltraTech Cement,Regionally Concentrated,14.483736510601213,14.483736510601213,35.75708705999732,False
-125,Current-policy free allocation,Vicat,Diversified Multinational,60.85049538259552,60.85049538259552,41.154129276787764,False
+125,Current-policy free allocation,Vicat,Diversified Multinational,62.53157895564316,62.53157895564316,42.67429477827244,False
 125,Strict free allocation,Ambuja Cements,Regionally Concentrated,38.121332792289756,38.121332792289756,66.09919505044518,False
 125,Strict free allocation,Anhui Conch,Regionally Concentrated,100.0,279.2267505471384,112.37814906425709,True
-125,Strict free allocation,Buzzi,Diversified Multinational,61.19315699769636,61.19315699769636,48.97778837626965,False
-125,Strict free allocation,CEMEX,Diversified Multinational,44.65831441531524,44.65831441531524,30.66602240790842,False
+125,Strict free allocation,Buzzi,Diversified Multinational,64.33249024929978,64.33249024929978,52.062429417810776,False
+125,Strict free allocation,CEMEX,Diversified Multinational,45.307848260175014,45.307848260175014,31.175955681304597,False
 125,Strict free allocation,CNBM,Regionally Concentrated,60.6129135271676,60.6129135271676,50.59134504890013,False
-125,Strict free allocation,CRH,Diversified Multinational,6.468212815284311,6.468212815284311,8.247369094056795,False
-125,Strict free allocation,Cementir,Diversified Multinational,85.43349328175967,85.43349328175967,67.79654423875475,False
+125,Strict free allocation,CRH,Diversified Multinational,6.833057971411907,6.833057971411907,8.75167445135444,False
+125,Strict free allocation,Cementir,Diversified Multinational,88.02083996078957,88.02083996078957,70.38322256848922,False
 125,Strict free allocation,Dalmia Bharat,Regionally Concentrated,37.930032749162564,37.930032749162564,46.5726205129761,False
-125,Strict free allocation,Heidelberg Materials,Diversified Multinational,29.205059964089287,29.205059964089287,33.31189194972785,False
-125,Strict free allocation,Holcim,Diversified Multinational,25.98822237399513,25.98822237399513,49.27648529635455,False
+125,Strict free allocation,Heidelberg Materials,Diversified Multinational,30.330841545962883,30.330841545962883,34.868876909966545,False
+125,Strict free allocation,Holcim,Diversified Multinational,26.737806456731477,26.737806456731477,51.1703183579194,False
 125,Strict free allocation,Huaxin Cement,Regionally Concentrated,100.0,148.23804938297306,64.1865190262849,True
 125,Strict free allocation,Semen Indonesia,Regionally Concentrated,100.0,725.6334610476985,305.52903416739827,True
 125,Strict free allocation,Shree Cement,Regionally Concentrated,20.191339504075017,20.191339504075017,39.3708588294515,False
 125,Strict free allocation,Siam Cement,Regionally Concentrated,33.322884324755385,33.322884324755385,47.04181422887439,False
 125,Strict free allocation,Taiheiyo Cement,Diversified Multinational,88.81080423464164,88.81080423464164,57.0072934744191,False
-125,Strict free allocation,Titan Cement,Diversified Multinational,61.67078280908546,61.67078280908546,54.549049368072765,False
+125,Strict free allocation,Titan Cement,Diversified Multinational,62.79299007663687,62.79299007663687,55.86103935425091,False
 125,Strict free allocation,UltraTech Cement,Regionally Concentrated,29.393707141688346,29.393707141688346,62.854071095736856,False
-125,Strict free allocation,Vicat,Diversified Multinational,70.85698336969185,70.85698336969185,45.93064559554973,False
+125,Strict free allocation,Vicat,Diversified Multinational,72.53806694273949,72.53806694273949,47.45081109703441,False
 150,Current-policy free allocation,Ambuja Cements,Regionally Concentrated,18.80054452326583,18.80054452326583,44.06613003363011,False
 150,Current-policy free allocation,Anhui Conch,Regionally Concentrated,100.0,187.11595006379457,92.8162479062236,True
-150,Current-policy free allocation,Buzzi,Diversified Multinational,65.76352946255177,65.76352946255177,55.637303036985905,False
-150,Current-policy free allocation,CEMEX,Diversified Multinational,46.610780266864346,46.610780266864346,34.357715824565865,False
+150,Current-policy free allocation,Buzzi,Diversified Multinational,69.53072936447586,69.53072936447586,59.33887228683524,False
+150,Current-policy free allocation,CEMEX,Diversified Multinational,47.39022088069609,47.39022088069609,34.969635752641274,False
 150,Current-policy free allocation,CNBM,Regionally Concentrated,37.43969959803178,37.43969959803178,39.31202106660115,False
-150,Current-policy free allocation,CRH,Diversified Multinational,6.780676432977117,6.780676432977117,9.211463130036087,False
-150,Current-policy free allocation,Cementir,Diversified Multinational,90.51620059553801,90.51620059553801,76.37945159727231,False
+150,Current-policy free allocation,CRH,Diversified Multinational,7.218490620330229,7.218490620330229,9.81662955879326,False
+150,Current-policy free allocation,Cementir,Diversified Multinational,93.62101661037389,93.62101661037389,79.48346559295368,False
 150,Current-policy free allocation,Dalmia Bharat,Regionally Concentrated,18.519064497773574,18.519064497773574,31.04841367531739,False
-150,Current-policy free allocation,Heidelberg Materials,Diversified Multinational,29.08186145379269,29.08186145379269,36.019413109718975,False
-150,Current-policy free allocation,Holcim,Diversified Multinational,27.14230096395665,27.14230096395665,55.13145498923935,False
+150,Current-policy free allocation,Heidelberg Materials,Diversified Multinational,30.432799352041012,30.432799352041012,37.88779506200542,False
+150,Current-policy free allocation,Holcim,Diversified Multinational,28.041801863240266,28.041801863240266,57.40405466311717,False
 150,Current-policy free allocation,Huaxin Cement,Regionally Concentrated,100.0,106.6909238608351,55.909422181266095,True
 150,Current-policy free allocation,Semen Indonesia,Regionally Concentrated,100.0,746.5238742649511,339.80790141544793,True
 150,Current-policy free allocation,Shree Cement,Regionally Concentrated,12.835410059905898,12.835410059905898,31.557221214139364,False
 150,Current-policy free allocation,Siam Cement,Regionally Concentrated,34.282223799164065,34.282223799164065,52.31967631308957,False
 150,Current-policy free allocation,Taiheiyo Cement,Diversified Multinational,91.36759702082249,91.36759702082249,63.40323371789053,False
-150,Current-policy free allocation,Titan Cement,Diversified Multinational,64.58087412987116,64.58087412987116,61.16446016625709,False
+150,Current-policy free allocation,Titan Cement,Diversified Multinational,65.92752285093283,65.92752285093283,62.738848149670886,False
 150,Current-policy free allocation,UltraTech Cement,Regionally Concentrated,14.934325428311562,14.934325428311562,42.908504471996785,False
-150,Current-policy free allocation,Vicat,Diversified Multinational,69.44206799365635,69.44206799365635,49.384955132145315,False
+150,Current-policy free allocation,Vicat,Diversified Multinational,71.4593682813135,71.4593682813135,51.20915373392693,False
 150,Strict free allocation,Ambuja Cements,Regionally Concentrated,42.540741198105174,42.540741198105174,79.31903406053421,False
 150,Strict free allocation,Anhui Conch,Regionally Concentrated,100.0,316.3742509410789,134.85377887710848,True
-150,Strict free allocation,Buzzi,Diversified Multinational,70.87049933942517,70.87049933942517,58.77334605152359,False
-150,Strict free allocation,CEMEX,Diversified Multinational,51.57438217129025,51.57438217129025,36.799226889490114,False
+150,Strict free allocation,Buzzi,Diversified Multinational,74.63769924134925,74.63769924134925,62.47491530137293,False
+150,Strict free allocation,CEMEX,Diversified Multinational,52.35382278512199,52.35382278512199,37.411146817565516,False
 150,Strict free allocation,CNBM,Regionally Concentrated,68.48182266485053,68.48182266485053,60.70961405868015,False
-150,Strict free allocation,CRH,Diversified Multinational,7.47402245455956,7.47402245455956,9.896842912868154,False
-150,Strict free allocation,Cementir,Diversified Multinational,98.88690179269632,98.88690179269632,81.3558530865057,False
+150,Strict free allocation,CRH,Diversified Multinational,7.911836641912672,7.911836641912672,10.502009341625326,False
+150,Strict free allocation,Cementir,Diversified Multinational,100.0,101.99171780753221,84.45986708218706,True
 150,Strict free allocation,Dalmia Bharat,Regionally Concentrated,42.27633928692284,42.27633928692284,55.88714461557133,False
-150,Strict free allocation,Heidelberg Materials,Diversified Multinational,33.632535662460036,33.632535662460036,39.97427033967342,False
-150,Strict free allocation,Holcim,Diversified Multinational,30.014892736074962,30.014892736074962,59.13178235562545,False
+150,Strict free allocation,Heidelberg Materials,Diversified Multinational,34.98347356070836,34.98347356070836,41.84265229195986,False
+150,Strict free allocation,Holcim,Diversified Multinational,30.914393635358582,30.914393635358582,61.404382029503275,False
 150,Strict free allocation,Huaxin Cement,Regionally Concentrated,100.0,168.38358793581145,77.02382283154186,True
 150,Strict free allocation,Semen Indonesia,Regionally Concentrated,100.0,837.6042354030507,366.63484100087794,True
 150,Strict free allocation,Shree Cement,Regionally Concentrated,22.74265659973341,22.74265659973341,47.2450305953418,False
 150,Strict free allocation,Siam Cement,Regionally Concentrated,38.464859387770616,38.464859387770616,56.45017707464926,False
 150,Strict free allocation,Taiheiyo Cement,Diversified Multinational,100.0,102.51498830977592,68.40875216930291,True
-150,Strict free allocation,Titan Cement,Diversified Multinational,71.2739445758154,71.2739445758154,65.45885924168732,False
+150,Strict free allocation,Titan Cement,Diversified Multinational,72.62059329687709,72.62059329687709,67.0332472251011,False
 150,Strict free allocation,UltraTech Cement,Regionally Concentrated,32.82629018561611,32.82629018561611,75.42488531488424,False
-150,Strict free allocation,Vicat,Diversified Multinational,81.44985357817193,81.44985357817193,55.11677471465967,False
+150,Strict free allocation,Vicat,Diversified Multinational,83.46715386582908,83.46715386582908,56.940973316441294,False

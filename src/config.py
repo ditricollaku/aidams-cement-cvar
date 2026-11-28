@@ -309,6 +309,26 @@ EU_FREE_ALLOCATION_SCHEDULE = {
     2034: 0.000,
 }
 
+# UK ETS: free allocation for UK-CBAM sectors (incl. cement) is phased out over 9 years from 2027,
+# mirroring the EU path with a one-year delay (UK ETS Authority response to the Free Allocation
+# Review, Nov 2025). So the UK factor in year y is the EU factor of year y-1, and 100% in 2026.
+UK_ISO3 = {"GBR"}
+UK_FREE_ALLOCATION_SCHEDULE = {2026: 1.0, **{y + 1: v for y, v in EU_FREE_ALLOCATION_SCHEDULE.items()}}
+# Switzerland: Swiss ETS is linked to the EU ETS and follows EU allocation rules; it is kept on the
+# EU path (assumption -- CH has no CBAM of its own).
+
+# Free allocation is benchmark-based: an installation gets (clinker output x benchmark) allowances,
+# not its actual emissions. Free share of emissions = benchmark / actual clinker intensity, times the
+# CBAM factor above. Grey cement clinker benchmark: 0.656 tCO2/t for 2026-2030 (EU Implementing
+# Regulation 2026/1412); the UK keeps 0.693 (2021-25 value) until it adopts the updated EU values,
+# signalled for 2028. Post-2030 benchmarks are not yet set and are held at the 2026-30 value.
+CLINKER_BENCHMARK_EU = 0.656
+CLINKER_BENCHMARK_UK = {2026: 0.693, 2027: 0.693}  # 0.656 from 2028
+# Average grey clinker CO2 intensity of European kilns (tCO2/t clinker). ASSUMPTION -- check against
+# GCCA "Getting the Numbers Right" data for Europe before relying on it.
+EU_CLINKER_INTENSITY = 0.84
+BENCHMARK_FREE_ALLOCATION = True  # False = old behaviour (free share = CBAM factor only)
+
 # Baseline compliance/free-allocation rules for non-EU markets:
 #   China ETS (cement intensity-based Phase 1 -> tightening Phase 2 from 2027+)
 #   India CCTS (intensity-based from 2026-2027, tightening post-2030)
