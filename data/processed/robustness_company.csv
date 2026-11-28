@@ -1,217 +1,433 @@
 scenario,company,climate_var_ev_pct,variant
 Current Policies,Ambuja Cements,0.45642612663680554,Baseline
 Current Policies,Anhui Conch,15.704796785786574,Baseline
-Current Policies,Buzzi,23.39744061310093,Baseline
-Current Policies,CEMEX,9.664563865019725,Baseline
-Current Policies,CNBM,4.4111819863700426,Baseline
-Current Policies,CRH,2.9750371180487822,Baseline
-Current Policies,Cementir,22.32863389176616,Baseline
+Current Policies,Buzzi,17.411813676083874,Baseline
+Current Policies,CEMEX,8.138823705988456,Baseline
+Current Policies,CNBM,3.383386859888452,Baseline
+Current Policies,CRH,2.2410560590176036,Baseline
+Current Policies,Cementir,17.155810458693487,Baseline
 Current Policies,Dalmia Bharat,0.4545007361751109,Baseline
-Current Policies,Heidelberg Materials,9.593972109865664,Baseline
-Current Policies,Holcim,6.492345799060052,Baseline
+Current Policies,Heidelberg Materials,7.189971766229437,Baseline
+Current Policies,Holcim,4.851639106225107,Baseline
 Current Policies,Huaxin Cement,8.533603557318973,Baseline
 Current Policies,Semen Indonesia,50.57952342448928,Baseline
 Current Policies,Shree Cement,0.3869759172337667,Baseline
 Current Policies,Siam Cement,2.3227368895612734,Baseline
 Current Policies,Taiheiyo Cement,15.149143423965082,Baseline
-Current Policies,Titan Cement,13.795459286561625,Baseline
+Current Policies,Titan Cement,11.37369920919718,Baseline
 Current Policies,UltraTech Cement,0.3759052658181938,Baseline
-Current Policies,Vicat,18.1419976075081,Baseline
-Delayed transition,Ambuja Cements,20.96953673083331,Baseline
+Current Policies,Vicat,14.377520249524778,Baseline
+Delayed transition,Ambuja Cements,19.957727379959888,Baseline
 Delayed transition,Anhui Conch,100.0,Baseline
-Delayed transition,Buzzi,100.0,Baseline
-Delayed transition,CEMEX,44.97011988442514,Baseline
-Delayed transition,CNBM,56.55956463047989,Baseline
-Delayed transition,CRH,13.697443573352434,Baseline
-Delayed transition,Cementir,94.55244888321877,Baseline
-Delayed transition,Dalmia Bharat,21.255236441696688,Baseline
-Delayed transition,Heidelberg Materials,45.99532989520617,Baseline
-Delayed transition,Holcim,26.771696493348387,Baseline
-Delayed transition,Huaxin Cement,97.33911910197668,Baseline
+Delayed transition,Buzzi,64.84423466100648,Baseline
+Delayed transition,CEMEX,32.398300849354655,Baseline
+Delayed transition,CNBM,39.35744785387688,Baseline
+Delayed transition,CRH,8.262324298681301,Baseline
+Delayed transition,Cementir,64.80476497236351,Baseline
+Delayed transition,Dalmia Bharat,20.213551602941102,Baseline
+Delayed transition,Heidelberg Materials,29.1204285659694,Baseline
+Delayed transition,Holcim,18.29866617053353,Baseline
+Delayed transition,Huaxin Cement,88.05879481282011,Baseline
 Delayed transition,Semen Indonesia,100.0,Baseline
-Delayed transition,Shree Cement,10.443793349457378,Baseline
+Delayed transition,Shree Cement,10.0407507108874,Baseline
 Delayed transition,Siam Cement,10.474040622228376,Baseline
-Delayed transition,Taiheiyo Cement,100.0,Baseline
-Delayed transition,Titan Cement,73.70313078423119,Baseline
-Delayed transition,UltraTech Cement,16.133876436516,Baseline
-Delayed transition,Vicat,93.43330332109953,Baseline
+Delayed transition,Taiheiyo Cement,94.48226410314396,Baseline
+Delayed transition,Titan Cement,51.87091637754812,Baseline
+Delayed transition,UltraTech Cement,15.36911768996434,Baseline
+Delayed transition,Vicat,63.208171457612266,Baseline
 Fragmented World,Ambuja Cements,3.447317344903108,Baseline
 Fragmented World,Anhui Conch,17.90715364791738,Baseline
-Fragmented World,Buzzi,30.901384639273555,Baseline
-Fragmented World,CEMEX,14.77866105462032,Baseline
-Fragmented World,CNBM,4.88612902001,Baseline
-Fragmented World,CRH,3.8829041475484334,Baseline
-Fragmented World,Cementir,24.803261692617415,Baseline
+Fragmented World,Buzzi,24.029773201185066,Baseline
+Fragmented World,CEMEX,12.91123562538186,Baseline
+Fragmented World,CNBM,3.747376336866106,Baseline
+Fragmented World,CRH,2.996570154675028,Baseline
+Fragmented World,Cementir,18.90242637275042,Baseline
 Fragmented World,Dalmia Bharat,3.4875713618063284,Baseline
-Fragmented World,Heidelberg Materials,12.292753285991445,Baseline
-Fragmented World,Holcim,7.983746596846166,Baseline
+Fragmented World,Heidelberg Materials,9.424528083476641,Baseline
+Fragmented World,Holcim,6.125195167847925,Baseline
 Fragmented World,Huaxin Cement,10.284788388556679,Baseline
 Fragmented World,Semen Indonesia,50.57952342448928,Baseline
 Fragmented World,Shree Cement,1.552700675953305,Baseline
 Fragmented World,Siam Cement,2.3227368895612734,Baseline
-Fragmented World,Taiheiyo Cement,30.616405507811834,Baseline
-Fragmented World,Titan Cement,18.275087958051582,Baseline
+Fragmented World,Taiheiyo Cement,30.376729835872727,Baseline
+Fragmented World,Titan Cement,15.383561322785306,Baseline
 Fragmented World,UltraTech Cement,2.6238215613397755,Baseline
-Fragmented World,Vicat,24.88974358018458,Baseline
-Net Zero 2050,Ambuja Cements,74.01343845838267,Baseline
+Fragmented World,Vicat,20.44645648987411,Baseline
+Net Zero 2050,Ambuja Cements,48.51137502663906,Baseline
 Net Zero 2050,Anhui Conch,100.0,Baseline
 Net Zero 2050,Buzzi,100.0,Baseline
 Net Zero 2050,CEMEX,100.0,Baseline
 Net Zero 2050,CNBM,100.0,Baseline
-Net Zero 2050,CRH,35.274485236127155,Baseline
+Net Zero 2050,CRH,21.731398294337282,Baseline
 Net Zero 2050,Cementir,100.0,Baseline
-Net Zero 2050,Dalmia Bharat,74.53780932030114,Baseline
-Net Zero 2050,Heidelberg Materials,100.0,Baseline
-Net Zero 2050,Holcim,100.0,Baseline
+Net Zero 2050,Dalmia Bharat,48.565930963329,Baseline
+Net Zero 2050,Heidelberg Materials,85.91477869310003,Baseline
+Net Zero 2050,Holcim,70.02777224219913,Baseline
 Net Zero 2050,Huaxin Cement,100.0,Baseline
 Net Zero 2050,Semen Indonesia,100.0,Baseline
-Net Zero 2050,Shree Cement,45.82915802906116,Baseline
-Net Zero 2050,Siam Cement,66.29277832884782,Baseline
+Net Zero 2050,Shree Cement,31.777464811196236,Baseline
+Net Zero 2050,Siam Cement,50.92729169603292,Baseline
 Net Zero 2050,Taiheiyo Cement,100.0,Baseline
 Net Zero 2050,Titan Cement,100.0,Baseline
-Net Zero 2050,UltraTech Cement,58.33102439164554,Baseline
+Net Zero 2050,UltraTech Cement,38.463244299573084,Baseline
 Net Zero 2050,Vicat,100.0,Baseline
 Current Policies,Ambuja Cements,0.0,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
 Current Policies,Anhui Conch,13.574519907682205,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Current Policies,Buzzi,18.342723272666344,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Current Policies,CEMEX,7.295683039297126,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Current Policies,CNBM,4.399414165163197,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Current Policies,CRH,2.417484056504032,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Current Policies,Cementir,15.518470299218006,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Current Policies,Buzzi,12.357096335649286,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Current Policies,CEMEX,5.769942880265859,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Current Policies,CNBM,3.3716190386816067,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Current Policies,CRH,1.6835029974728533,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Current Policies,Cementir,10.34564686614534,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
 Current Policies,Dalmia Bharat,0.0,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Current Policies,Heidelberg Materials,7.948613498923419,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Current Policies,Holcim,5.710184134804698,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Current Policies,Heidelberg Materials,5.544613155287195,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Current Policies,Holcim,4.069477441969754,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
 Current Policies,Huaxin Cement,7.521279293956157,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
 Current Policies,Semen Indonesia,0.0,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
 Current Policies,Shree Cement,0.0,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
 Current Policies,Siam Cement,0.0,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
 Current Policies,Taiheiyo Cement,9.752072673121212,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Current Policies,Titan Cement,7.587565861393993,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Current Policies,Titan Cement,5.1658057840295495,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
 Current Policies,UltraTech Cement,0.0,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Current Policies,Vicat,11.557844124936455,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Delayed transition,Ambuja Cements,20.96953673083331,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Current Policies,Vicat,7.793366766953137,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Delayed transition,Ambuja Cements,19.957727379959888,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
 Delayed transition,Anhui Conch,100.0,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Delayed transition,Buzzi,100.0,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Delayed transition,CEMEX,44.97011988442514,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Delayed transition,CNBM,56.55956463047989,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Delayed transition,CRH,13.697443573352434,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Delayed transition,Cementir,94.55244888321877,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Delayed transition,Dalmia Bharat,21.255236441696688,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Delayed transition,Heidelberg Materials,45.99532989520617,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Delayed transition,Holcim,26.771696493348387,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Delayed transition,Huaxin Cement,97.33911910197668,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Delayed transition,Buzzi,64.84423466100648,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Delayed transition,CEMEX,32.398300849354655,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Delayed transition,CNBM,39.35744785387688,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Delayed transition,CRH,8.262324298681301,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Delayed transition,Cementir,64.80476497236351,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Delayed transition,Dalmia Bharat,20.213551602941102,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Delayed transition,Heidelberg Materials,29.1204285659694,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Delayed transition,Holcim,18.29866617053353,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Delayed transition,Huaxin Cement,88.05879481282011,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
 Delayed transition,Semen Indonesia,100.0,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Delayed transition,Shree Cement,10.443793349457378,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Delayed transition,Shree Cement,10.0407507108874,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
 Delayed transition,Siam Cement,10.474040622228376,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Delayed transition,Taiheiyo Cement,100.0,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Delayed transition,Titan Cement,73.70313078423119,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Delayed transition,UltraTech Cement,16.133876436516,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Delayed transition,Vicat,93.43330332109953,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Delayed transition,Taiheiyo Cement,94.48226410314396,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Delayed transition,Titan Cement,51.87091637754812,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Delayed transition,UltraTech Cement,15.36911768996434,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Delayed transition,Vicat,63.208171457612266,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
 Fragmented World,Ambuja Cements,0.0,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
 Fragmented World,Anhui Conch,15.03524375861705,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Fragmented World,Buzzi,21.084214664089426,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Fragmented World,CEMEX,10.698731194066644,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Fragmented World,CNBM,4.874361198803156,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Fragmented World,CRH,2.8771113668202206,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Fragmented World,Cementir,17.494032324785202,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Fragmented World,Buzzi,14.304163090402684,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Fragmented World,CEMEX,8.89027942289621,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Fragmented World,CNBM,3.7356085156592616,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Fragmented World,CRH,2.0082543240802124,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Fragmented World,Cementir,11.613325916078415,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
 Fragmented World,Dalmia Bharat,0.0,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Fragmented World,Heidelberg Materials,9.441113165922237,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Fragmented World,Holcim,6.982502064686286,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Fragmented World,Heidelberg Materials,6.610572654899986,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Fragmented World,Holcim,5.123950635688044,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
 Fragmented World,Huaxin Cement,8.190512647707141,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
 Fragmented World,Semen Indonesia,0.0,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
 Fragmented World,Shree Cement,0.0,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
 Fragmented World,Siam Cement,0.0,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Fragmented World,Taiheiyo Cement,21.414185359565582,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Fragmented World,Titan Cement,8.55648535365387,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Fragmented World,Taiheiyo Cement,21.337829285320602,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Fragmented World,Titan Cement,5.7871318090515,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
 Fragmented World,UltraTech Cement,0.0,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Fragmented World,Vicat,13.599131610379807,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Net Zero 2050,Ambuja Cements,74.01343845838267,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Fragmented World,Vicat,9.28211398811198,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Net Zero 2050,Ambuja Cements,48.51137502663906,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
 Net Zero 2050,Anhui Conch,100.0,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
 Net Zero 2050,Buzzi,100.0,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
 Net Zero 2050,CEMEX,100.0,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
 Net Zero 2050,CNBM,100.0,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Net Zero 2050,CRH,35.274485236127155,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Net Zero 2050,CRH,21.731398294337282,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
 Net Zero 2050,Cementir,100.0,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Net Zero 2050,Dalmia Bharat,74.53780932030114,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Net Zero 2050,Heidelberg Materials,100.0,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Net Zero 2050,Holcim,100.0,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Net Zero 2050,Dalmia Bharat,48.565930963329,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Net Zero 2050,Heidelberg Materials,85.91477869310003,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Net Zero 2050,Holcim,70.02777224219913,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
 Net Zero 2050,Huaxin Cement,100.0,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
 Net Zero 2050,Semen Indonesia,100.0,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Net Zero 2050,Shree Cement,45.82915802906116,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Net Zero 2050,Siam Cement,66.29277832884782,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Net Zero 2050,Shree Cement,31.777464811196236,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Net Zero 2050,Siam Cement,50.92729169603292,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
 Net Zero 2050,Taiheiyo Cement,100.0,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
 Net Zero 2050,Titan Cement,100.0,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
-Net Zero 2050,UltraTech Cement,58.33102439164554,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
+Net Zero 2050,UltraTech Cement,38.463244299573084,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
 Net Zero 2050,Vicat,100.0,Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)
 Current Policies,Ambuja Cements,1.4982553775008796,China/India free allocation = generic 'Other' path
 Current Policies,Anhui Conch,34.50859480475377,China/India free allocation = generic 'Other' path
-Current Policies,Buzzi,23.39744061310093,China/India free allocation = generic 'Other' path
-Current Policies,CEMEX,9.664563865019725,China/India free allocation = generic 'Other' path
-Current Policies,CNBM,10.500504600233166,China/India free allocation = generic 'Other' path
-Current Policies,CRH,3.0088446207399624,China/India free allocation = generic 'Other' path
-Current Policies,Cementir,22.32863389176616,China/India free allocation = generic 'Other' path
+Current Policies,Buzzi,17.411813676083874,China/India free allocation = generic 'Other' path
+Current Policies,CEMEX,8.138823705988456,China/India free allocation = generic 'Other' path
+Current Policies,CNBM,8.050116403142026,China/India free allocation = generic 'Other' path
+Current Policies,CRH,2.2748635617087847,China/India free allocation = generic 'Other' path
+Current Policies,Cementir,17.155810458693487,China/India free allocation = generic 'Other' path
 Current Policies,Dalmia Bharat,1.484642154944596,China/India free allocation = generic 'Other' path
-Current Policies,Heidelberg Materials,9.8405088470303,China/India free allocation = generic 'Other' path
-Current Policies,Holcim,6.547091523827517,China/India free allocation = generic 'Other' path
+Current Policies,Heidelberg Materials,7.436508503394072,China/India free allocation = generic 'Other' path
+Current Policies,Holcim,4.9063848309925735,China/India free allocation = generic 'Other' path
 Current Policies,Huaxin Cement,17.113882001665676,China/India free allocation = generic 'Other' path
 Current Policies,Semen Indonesia,50.57952342448928,China/India free allocation = generic 'Other' path
 Current Policies,Shree Cement,0.7924881478119328,China/India free allocation = generic 'Other' path
 Current Policies,Siam Cement,2.3227368895612734,China/India free allocation = generic 'Other' path
 Current Policies,Taiheiyo Cement,15.149143423965082,China/India free allocation = generic 'Other' path
-Current Policies,Titan Cement,13.795459286561625,China/India free allocation = generic 'Other' path
+Current Policies,Titan Cement,11.37369920919718,China/India free allocation = generic 'Other' path
 Current Policies,UltraTech Cement,1.153931926886908,China/India free allocation = generic 'Other' path
-Current Policies,Vicat,18.390832178286445,China/India free allocation = generic 'Other' path
-Delayed transition,Ambuja Cements,29.685602498184153,China/India free allocation = generic 'Other' path
+Current Policies,Vicat,14.626354820303126,China/India free allocation = generic 'Other' path
+Delayed transition,Ambuja Cements,28.67379314731074,China/India free allocation = generic 'Other' path
 Delayed transition,Anhui Conch,100.0,China/India free allocation = generic 'Other' path
-Delayed transition,Buzzi,100.0,China/India free allocation = generic 'Other' path
-Delayed transition,CEMEX,44.97011988442514,China/India free allocation = generic 'Other' path
-Delayed transition,CNBM,70.35243692130476,China/India free allocation = generic 'Other' path
-Delayed transition,CRH,13.78679427654151,China/India free allocation = generic 'Other' path
-Delayed transition,Cementir,94.55244888321877,China/India free allocation = generic 'Other' path
-Delayed transition,Dalmia Bharat,30.021072797947294,China/India free allocation = generic 'Other' path
-Delayed transition,Heidelberg Materials,46.8560888694916,China/India free allocation = generic 'Other' path
-Delayed transition,Holcim,26.892943059672007,China/India free allocation = generic 'Other' path
+Delayed transition,Buzzi,64.84423466100648,China/India free allocation = generic 'Other' path
+Delayed transition,CEMEX,32.398300849354655,China/India free allocation = generic 'Other' path
+Delayed transition,CNBM,49.92801681328378,China/India free allocation = generic 'Other' path
+Delayed transition,CRH,8.351675001870374,China/India free allocation = generic 'Other' path
+Delayed transition,Cementir,64.80476497236351,China/India free allocation = generic 'Other' path
+Delayed transition,Dalmia Bharat,28.97938795919171,China/India free allocation = generic 'Other' path
+Delayed transition,Heidelberg Materials,29.981187540254837,China/India free allocation = generic 'Other' path
+Delayed transition,Holcim,18.419912736857146,China/India free allocation = generic 'Other' path
 Delayed transition,Huaxin Cement,100.0,China/India free allocation = generic 'Other' path
 Delayed transition,Semen Indonesia,100.0,China/India free allocation = generic 'Other' path
-Delayed transition,Shree Cement,13.839444700822359,China/India free allocation = generic 'Other' path
+Delayed transition,Shree Cement,13.436402062252386,China/India free allocation = generic 'Other' path
 Delayed transition,Siam Cement,10.474040622228376,China/India free allocation = generic 'Other' path
-Delayed transition,Taiheiyo Cement,100.0,China/India free allocation = generic 'Other' path
-Delayed transition,Titan Cement,73.70313078423119,China/India free allocation = generic 'Other' path
-Delayed transition,UltraTech Cement,22.671011942393008,China/India free allocation = generic 'Other' path
-Delayed transition,Vicat,95.5303758258856,China/India free allocation = generic 'Other' path
+Delayed transition,Taiheiyo Cement,94.48226410314396,China/India free allocation = generic 'Other' path
+Delayed transition,Titan Cement,51.87091637754812,China/India free allocation = generic 'Other' path
+Delayed transition,UltraTech Cement,21.90625319584135,China/India free allocation = generic 'Other' path
+Delayed transition,Vicat,65.30524396239836,China/India free allocation = generic 'Other' path
 Fragmented World,Ambuja Cements,10.016979097928276,China/India free allocation = generic 'Other' path
 Fragmented World,Anhui Conch,38.08082204114688,China/India free allocation = generic 'Other' path
-Fragmented World,Buzzi,30.901384639273555,China/India free allocation = generic 'Other' path
-Fragmented World,CEMEX,14.77866105462032,China/India free allocation = generic 'Other' path
-Fragmented World,CNBM,11.420825733219763,China/India free allocation = generic 'Other' path
-Fragmented World,CRH,3.933201595990943,China/India free allocation = generic 'Other' path
-Fragmented World,Cementir,24.803261692617415,China/India free allocation = generic 'Other' path
+Fragmented World,Buzzi,24.029773201185066,China/India free allocation = generic 'Other' path
+Fragmented World,CEMEX,12.91123562538186,China/India free allocation = generic 'Other' path
+Fragmented World,CNBM,8.7554312785292,China/India free allocation = generic 'Other' path
+Fragmented World,CRH,3.0468676031175392,China/India free allocation = generic 'Other' path
+Fragmented World,Cementir,18.90242637275042,China/India free allocation = generic 'Other' path
 Fragmented World,Dalmia Bharat,10.112889684506856,China/India free allocation = generic 'Other' path
-Fragmented World,Heidelberg Materials,12.827744047741014,China/India free allocation = generic 'Other' path
-Fragmented World,Holcim,8.042232297015262,China/India free allocation = generic 'Other' path
+Fragmented World,Heidelberg Materials,9.959518845226208,China/India free allocation = generic 'Other' path
+Fragmented World,Holcim,6.18368086801702,China/India free allocation = generic 'Other' path
 Fragmented World,Huaxin Cement,19.492629868501847,China/India free allocation = generic 'Other' path
 Fragmented World,Semen Indonesia,50.57952342448928,China/India free allocation = generic 'Other' path
 Fragmented World,Shree Cement,4.1125140329921255,China/India free allocation = generic 'Other' path
 Fragmented World,Siam Cement,2.3227368895612734,China/India free allocation = generic 'Other' path
-Fragmented World,Taiheiyo Cement,30.616405507811834,China/India free allocation = generic 'Other' path
-Fragmented World,Titan Cement,18.275087958051582,China/India free allocation = generic 'Other' path
+Fragmented World,Taiheiyo Cement,30.376729835872727,China/India free allocation = generic 'Other' path
+Fragmented World,Titan Cement,15.383561322785306,China/India free allocation = generic 'Other' path
 Fragmented World,UltraTech Cement,7.554511050779062,China/India free allocation = generic 'Other' path
-Fragmented World,Vicat,26.472244236081668,China/India free allocation = generic 'Other' path
-Net Zero 2050,Ambuja Cements,100.0,China/India free allocation = generic 'Other' path
+Fragmented World,Vicat,22.028957145771194,China/India free allocation = generic 'Other' path
+Net Zero 2050,Ambuja Cements,90.80307016285249,China/India free allocation = generic 'Other' path
 Net Zero 2050,Anhui Conch,100.0,China/India free allocation = generic 'Other' path
 Net Zero 2050,Buzzi,100.0,China/India free allocation = generic 'Other' path
 Net Zero 2050,CEMEX,100.0,China/India free allocation = generic 'Other' path
 Net Zero 2050,CNBM,100.0,China/India free allocation = generic 'Other' path
-Net Zero 2050,CRH,35.83774308218575,China/India free allocation = generic 'Other' path
+Net Zero 2050,CRH,22.29465614039587,China/India free allocation = generic 'Other' path
 Net Zero 2050,Cementir,100.0,China/India free allocation = generic 'Other' path
-Net Zero 2050,Dalmia Bharat,100.0,China/India free allocation = generic 'Other' path
-Net Zero 2050,Heidelberg Materials,100.0,China/India free allocation = generic 'Other' path
-Net Zero 2050,Holcim,100.0,China/India free allocation = generic 'Other' path
+Net Zero 2050,Dalmia Bharat,90.45256561317734,China/India free allocation = generic 'Other' path
+Net Zero 2050,Heidelberg Materials,90.86270674211556,China/India free allocation = generic 'Other' path
+Net Zero 2050,Holcim,70.81378247621727,China/India free allocation = generic 'Other' path
 Net Zero 2050,Huaxin Cement,100.0,China/India free allocation = generic 'Other' path
 Net Zero 2050,Semen Indonesia,100.0,China/India free allocation = generic 'Other' path
-Net Zero 2050,Shree Cement,62.2918659316851,China/India free allocation = generic 'Other' path
-Net Zero 2050,Siam Cement,66.29277832884782,China/India free allocation = generic 'Other' path
+Net Zero 2050,Shree Cement,48.2401727138202,China/India free allocation = generic 'Other' path
+Net Zero 2050,Siam Cement,50.92729169603292,China/India free allocation = generic 'Other' path
 Net Zero 2050,Taiheiyo Cement,100.0,China/India free allocation = generic 'Other' path
 Net Zero 2050,Titan Cement,100.0,China/India free allocation = generic 'Other' path
-Net Zero 2050,UltraTech Cement,89.92732382019919,China/India free allocation = generic 'Other' path
+Net Zero 2050,UltraTech Cement,70.05954372812673,China/India free allocation = generic 'Other' path
 Net Zero 2050,Vicat,100.0,China/India free allocation = generic 'Other' path
+Current Policies,Ambuja Cements,0.45642612663680554,"No abatement (firms pay for every tonne, as in the earlier model)"
+Current Policies,Anhui Conch,15.704796785786574,"No abatement (firms pay for every tonne, as in the earlier model)"
+Current Policies,Buzzi,17.411813676083874,"No abatement (firms pay for every tonne, as in the earlier model)"
+Current Policies,CEMEX,8.138823705988456,"No abatement (firms pay for every tonne, as in the earlier model)"
+Current Policies,CNBM,3.383386859888452,"No abatement (firms pay for every tonne, as in the earlier model)"
+Current Policies,CRH,2.2410560590176036,"No abatement (firms pay for every tonne, as in the earlier model)"
+Current Policies,Cementir,17.155810458693487,"No abatement (firms pay for every tonne, as in the earlier model)"
+Current Policies,Dalmia Bharat,0.4545007361751109,"No abatement (firms pay for every tonne, as in the earlier model)"
+Current Policies,Heidelberg Materials,7.189971766229437,"No abatement (firms pay for every tonne, as in the earlier model)"
+Current Policies,Holcim,4.851639106225107,"No abatement (firms pay for every tonne, as in the earlier model)"
+Current Policies,Huaxin Cement,8.533603557318973,"No abatement (firms pay for every tonne, as in the earlier model)"
+Current Policies,Semen Indonesia,50.57952342448928,"No abatement (firms pay for every tonne, as in the earlier model)"
+Current Policies,Shree Cement,0.3869759172337667,"No abatement (firms pay for every tonne, as in the earlier model)"
+Current Policies,Siam Cement,2.3227368895612734,"No abatement (firms pay for every tonne, as in the earlier model)"
+Current Policies,Taiheiyo Cement,15.149143423965082,"No abatement (firms pay for every tonne, as in the earlier model)"
+Current Policies,Titan Cement,11.37369920919718,"No abatement (firms pay for every tonne, as in the earlier model)"
+Current Policies,UltraTech Cement,0.3759052658181938,"No abatement (firms pay for every tonne, as in the earlier model)"
+Current Policies,Vicat,14.377520249524778,"No abatement (firms pay for every tonne, as in the earlier model)"
+Delayed transition,Ambuja Cements,20.96953673083331,"No abatement (firms pay for every tonne, as in the earlier model)"
+Delayed transition,Anhui Conch,100.0,"No abatement (firms pay for every tonne, as in the earlier model)"
+Delayed transition,Buzzi,82.43022766665221,"No abatement (firms pay for every tonne, as in the earlier model)"
+Delayed transition,CEMEX,38.900970549394586,"No abatement (firms pay for every tonne, as in the earlier model)"
+Delayed transition,CNBM,43.37866431870499,"No abatement (firms pay for every tonne, as in the earlier model)"
+Delayed transition,CRH,10.904488040520262,"No abatement (firms pay for every tonne, as in the earlier model)"
+Delayed transition,Cementir,75.45206217757337,"No abatement (firms pay for every tonne, as in the earlier model)"
+Delayed transition,Dalmia Bharat,21.255236441696688,"No abatement (firms pay for every tonne, as in the earlier model)"
+Delayed transition,Heidelberg Materials,36.953360343047706,"No abatement (firms pay for every tonne, as in the earlier model)"
+Delayed transition,Holcim,21.14310299287358,"No abatement (firms pay for every tonne, as in the earlier model)"
+Delayed transition,Huaxin Cement,97.33911910197668,"No abatement (firms pay for every tonne, as in the earlier model)"
+Delayed transition,Semen Indonesia,100.0,"No abatement (firms pay for every tonne, as in the earlier model)"
+Delayed transition,Shree Cement,10.443793349457378,"No abatement (firms pay for every tonne, as in the earlier model)"
+Delayed transition,Siam Cement,10.474040622228376,"No abatement (firms pay for every tonne, as in the earlier model)"
+Delayed transition,Taiheiyo Cement,100.0,"No abatement (firms pay for every tonne, as in the earlier model)"
+Delayed transition,Titan Cement,64.57651543540706,"No abatement (firms pay for every tonne, as in the earlier model)"
+Delayed transition,UltraTech Cement,16.133876436516,"No abatement (firms pay for every tonne, as in the earlier model)"
+Delayed transition,Vicat,79.10936915764113,"No abatement (firms pay for every tonne, as in the earlier model)"
+Fragmented World,Ambuja Cements,3.447317344903108,"No abatement (firms pay for every tonne, as in the earlier model)"
+Fragmented World,Anhui Conch,17.90715364791738,"No abatement (firms pay for every tonne, as in the earlier model)"
+Fragmented World,Buzzi,24.176182086109204,"No abatement (firms pay for every tonne, as in the earlier model)"
+Fragmented World,CEMEX,12.98690409160927,"No abatement (firms pay for every tonne, as in the earlier model)"
+Fragmented World,CNBM,3.747376336866106,"No abatement (firms pay for every tonne, as in the earlier model)"
+Fragmented World,CRH,3.034064377409159,"No abatement (firms pay for every tonne, as in the earlier model)"
+Fragmented World,Cementir,18.971917584355683,"No abatement (firms pay for every tonne, as in the earlier model)"
+Fragmented World,Dalmia Bharat,3.4875713618063284,"No abatement (firms pay for every tonne, as in the earlier model)"
+Fragmented World,Heidelberg Materials,9.531678547812586,"No abatement (firms pay for every tonne, as in the earlier model)"
+Fragmented World,Holcim,6.152735348283868,"No abatement (firms pay for every tonne, as in the earlier model)"
+Fragmented World,Huaxin Cement,10.284788388556679,"No abatement (firms pay for every tonne, as in the earlier model)"
+Fragmented World,Semen Indonesia,50.57952342448928,"No abatement (firms pay for every tonne, as in the earlier model)"
+Fragmented World,Shree Cement,1.552700675953305,"No abatement (firms pay for every tonne, as in the earlier model)"
+Fragmented World,Siam Cement,2.3227368895612734,"No abatement (firms pay for every tonne, as in the earlier model)"
+Fragmented World,Taiheiyo Cement,30.616405507811834,"No abatement (firms pay for every tonne, as in the earlier model)"
+Fragmented World,Titan Cement,15.530354716600517,"No abatement (firms pay for every tonne, as in the earlier model)"
+Fragmented World,UltraTech Cement,2.6238215613397755,"No abatement (firms pay for every tonne, as in the earlier model)"
+Fragmented World,Vicat,20.61215341805845,"No abatement (firms pay for every tonne, as in the earlier model)"
+Net Zero 2050,Ambuja Cements,74.01343845838267,"No abatement (firms pay for every tonne, as in the earlier model)"
+Net Zero 2050,Anhui Conch,100.0,"No abatement (firms pay for every tonne, as in the earlier model)"
+Net Zero 2050,Buzzi,100.0,"No abatement (firms pay for every tonne, as in the earlier model)"
+Net Zero 2050,CEMEX,100.0,"No abatement (firms pay for every tonne, as in the earlier model)"
+Net Zero 2050,CNBM,100.0,"No abatement (firms pay for every tonne, as in the earlier model)"
+Net Zero 2050,CRH,28.657343043591666,"No abatement (firms pay for every tonne, as in the earlier model)"
+Net Zero 2050,Cementir,100.0,"No abatement (firms pay for every tonne, as in the earlier model)"
+Net Zero 2050,Dalmia Bharat,74.53780932030114,"No abatement (firms pay for every tonne, as in the earlier model)"
+Net Zero 2050,Heidelberg Materials,100.0,"No abatement (firms pay for every tonne, as in the earlier model)"
+Net Zero 2050,Holcim,92.41574329238513,"No abatement (firms pay for every tonne, as in the earlier model)"
+Net Zero 2050,Huaxin Cement,100.0,"No abatement (firms pay for every tonne, as in the earlier model)"
+Net Zero 2050,Semen Indonesia,100.0,"No abatement (firms pay for every tonne, as in the earlier model)"
+Net Zero 2050,Shree Cement,45.82915802906116,"No abatement (firms pay for every tonne, as in the earlier model)"
+Net Zero 2050,Siam Cement,66.29277832884782,"No abatement (firms pay for every tonne, as in the earlier model)"
+Net Zero 2050,Taiheiyo Cement,100.0,"No abatement (firms pay for every tonne, as in the earlier model)"
+Net Zero 2050,Titan Cement,100.0,"No abatement (firms pay for every tonne, as in the earlier model)"
+Net Zero 2050,UltraTech Cement,58.33102439164554,"No abatement (firms pay for every tonne, as in the earlier model)"
+Net Zero 2050,Vicat,100.0,"No abatement (firms pay for every tonne, as in the earlier model)"
+Current Policies,Ambuja Cements,0.45642612663680554,Uniform pass-through (40% everywhere)
+Current Policies,Anhui Conch,15.704796785786574,Uniform pass-through (40% everywhere)
+Current Policies,Buzzi,23.39744061310093,Uniform pass-through (40% everywhere)
+Current Policies,CEMEX,9.664563865019725,Uniform pass-through (40% everywhere)
+Current Policies,CNBM,3.383386859888452,Uniform pass-through (40% everywhere)
+Current Policies,CRH,2.9750371180487822,Uniform pass-through (40% everywhere)
+Current Policies,Cementir,22.32863389176616,Uniform pass-through (40% everywhere)
+Current Policies,Dalmia Bharat,0.4545007361751109,Uniform pass-through (40% everywhere)
+Current Policies,Heidelberg Materials,9.593972109865664,Uniform pass-through (40% everywhere)
+Current Policies,Holcim,6.492345799060052,Uniform pass-through (40% everywhere)
+Current Policies,Huaxin Cement,8.533603557318973,Uniform pass-through (40% everywhere)
+Current Policies,Semen Indonesia,50.57952342448928,Uniform pass-through (40% everywhere)
+Current Policies,Shree Cement,0.3869759172337667,Uniform pass-through (40% everywhere)
+Current Policies,Siam Cement,2.3227368895612734,Uniform pass-through (40% everywhere)
+Current Policies,Taiheiyo Cement,15.149143423965082,Uniform pass-through (40% everywhere)
+Current Policies,Titan Cement,13.795459286561625,Uniform pass-through (40% everywhere)
+Current Policies,UltraTech Cement,0.3759052658181938,Uniform pass-through (40% everywhere)
+Current Policies,Vicat,18.1419976075081,Uniform pass-through (40% everywhere)
+Delayed transition,Ambuja Cements,19.957727379959888,Uniform pass-through (40% everywhere)
+Delayed transition,Anhui Conch,100.0,Uniform pass-through (40% everywhere)
+Delayed transition,Buzzi,81.78245114682062,Uniform pass-through (40% everywhere)
+Delayed transition,CEMEX,37.05826964688758,Uniform pass-through (40% everywhere)
+Delayed transition,CNBM,39.35744785387688,Uniform pass-through (40% everywhere)
+Delayed transition,CRH,10.428048523410554,Uniform pass-through (40% everywhere)
+Delayed transition,Cementir,79.5860956441842,Uniform pass-through (40% everywhere)
+Delayed transition,Dalmia Bharat,20.213551602941102,Uniform pass-through (40% everywhere)
+Delayed transition,Heidelberg Materials,36.115966850034326,Uniform pass-through (40% everywhere)
+Delayed transition,Holcim,22.68368598375249,Uniform pass-through (40% everywhere)
+Delayed transition,Huaxin Cement,88.05879481282011,Uniform pass-through (40% everywhere)
+Delayed transition,Semen Indonesia,100.0,Uniform pass-through (40% everywhere)
+Delayed transition,Shree Cement,10.0407507108874,Uniform pass-through (40% everywhere)
+Delayed transition,Siam Cement,10.474040622228376,Uniform pass-through (40% everywhere)
+Delayed transition,Taiheiyo Cement,94.48226410314396,Uniform pass-through (40% everywhere)
+Delayed transition,Titan Cement,58.89707183267443,Uniform pass-through (40% everywhere)
+Delayed transition,UltraTech Cement,15.36911768996434,Uniform pass-through (40% everywhere)
+Delayed transition,Vicat,74.20821085189263,Uniform pass-through (40% everywhere)
+Fragmented World,Ambuja Cements,3.447317344903108,Uniform pass-through (40% everywhere)
+Fragmented World,Anhui Conch,17.90715364791738,Uniform pass-through (40% everywhere)
+Fragmented World,Buzzi,30.72755124408823,Uniform pass-through (40% everywhere)
+Fragmented World,CEMEX,14.694645184313217,Uniform pass-through (40% everywhere)
+Fragmented World,CNBM,3.747376336866106,Uniform pass-through (40% everywhere)
+Fragmented World,CRH,3.8418679387599566,Uniform pass-through (40% everywhere)
+Fragmented World,Cementir,24.70908933078963,Uniform pass-through (40% everywhere)
+Fragmented World,Dalmia Bharat,3.4875713618063284,Uniform pass-through (40% everywhere)
+Fragmented World,Heidelberg Materials,12.173774322022075,Uniform pass-through (40% everywhere)
+Fragmented World,Holcim,7.948959423274443,Uniform pass-through (40% everywhere)
+Fragmented World,Huaxin Cement,10.284788388556679,Uniform pass-through (40% everywhere)
+Fragmented World,Semen Indonesia,50.57952342448928,Uniform pass-through (40% everywhere)
+Fragmented World,Shree Cement,1.552700675953305,Uniform pass-through (40% everywhere)
+Fragmented World,Siam Cement,2.3227368895612734,Uniform pass-through (40% everywhere)
+Fragmented World,Taiheiyo Cement,30.376729835872727,Uniform pass-through (40% everywhere)
+Fragmented World,Titan Cement,18.11598441266072,Uniform pass-through (40% everywhere)
+Fragmented World,UltraTech Cement,2.6238215613397755,Uniform pass-through (40% everywhere)
+Fragmented World,Vicat,24.70433292192939,Uniform pass-through (40% everywhere)
+Net Zero 2050,Ambuja Cements,48.51137502663906,Uniform pass-through (40% everywhere)
+Net Zero 2050,Anhui Conch,100.0,Uniform pass-through (40% everywhere)
+Net Zero 2050,Buzzi,100.0,Uniform pass-through (40% everywhere)
+Net Zero 2050,CEMEX,100.0,Uniform pass-through (40% everywhere)
+Net Zero 2050,CNBM,100.0,Uniform pass-through (40% everywhere)
+Net Zero 2050,CRH,26.75719454085383,Uniform pass-through (40% everywhere)
+Net Zero 2050,Cementir,100.0,Uniform pass-through (40% everywhere)
+Net Zero 2050,Dalmia Bharat,48.565930963329,Uniform pass-through (40% everywhere)
+Net Zero 2050,Heidelberg Materials,100.0,Uniform pass-through (40% everywhere)
+Net Zero 2050,Holcim,80.44351132130312,Uniform pass-through (40% everywhere)
+Net Zero 2050,Huaxin Cement,100.0,Uniform pass-through (40% everywhere)
+Net Zero 2050,Semen Indonesia,100.0,Uniform pass-through (40% everywhere)
+Net Zero 2050,Shree Cement,31.777464811196236,Uniform pass-through (40% everywhere)
+Net Zero 2050,Siam Cement,50.92729169603292,Uniform pass-through (40% everywhere)
+Net Zero 2050,Taiheiyo Cement,100.0,Uniform pass-through (40% everywhere)
+Net Zero 2050,Titan Cement,100.0,Uniform pass-through (40% everywhere)
+Net Zero 2050,UltraTech Cement,38.463244299573084,Uniform pass-through (40% everywhere)
+Net Zero 2050,Vicat,100.0,Uniform pass-through (40% everywhere)
+Current Policies,Ambuja Cements,1.2297411785356156,Terminal value: costs after 2040 included
+Current Policies,Anhui Conch,36.61274760389492,Terminal value: costs after 2040 included
+Current Policies,Buzzi,30.207848763172773,Terminal value: costs after 2040 included
+Current Policies,CEMEX,17.36612265637571,Terminal value: costs after 2040 included
+Current Policies,CNBM,8.028056913626544,Terminal value: costs after 2040 included
+Current Policies,CRH,3.922682379756091,Terminal value: costs after 2040 included
+Current Policies,Cementir,31.496485720765797,Terminal value: costs after 2040 included
+Current Policies,Dalmia Bharat,1.3545556718734117,Terminal value: costs after 2040 included
+Current Policies,Heidelberg Materials,14.137991229128888,Terminal value: costs after 2040 included
+Current Policies,Holcim,10.225063215028955,Terminal value: costs after 2040 included
+Current Policies,Huaxin Cement,19.82699838318111,Terminal value: costs after 2040 included
+Current Policies,Semen Indonesia,100.0,Terminal value: costs after 2040 included
+Current Policies,Shree Cement,0.9255110914120052,Terminal value: costs after 2040 included
+Current Policies,Siam Cement,5.116084715582302,Terminal value: costs after 2040 included
+Current Policies,Taiheiyo Cement,31.825568787609654,Terminal value: costs after 2040 included
+Current Policies,Titan Cement,22.964376715712703,Terminal value: costs after 2040 included
+Current Policies,UltraTech Cement,1.0167837678545137,Terminal value: costs after 2040 included
+Current Policies,Vicat,31.844163046150758,Terminal value: costs after 2040 included
+Delayed transition,Ambuja Cements,79.1552406095542,Terminal value: costs after 2040 included
+Delayed transition,Anhui Conch,100.0,Terminal value: costs after 2040 included
+Delayed transition,Buzzi,100.0,Terminal value: costs after 2040 included
+Delayed transition,CEMEX,99.81100838248122,Terminal value: costs after 2040 included
+Delayed transition,CNBM,100.0,Terminal value: costs after 2040 included
+Delayed transition,CRH,18.724022422669396,Terminal value: costs after 2040 included
+Delayed transition,Cementir,100.0,Terminal value: costs after 2040 included
+Delayed transition,Dalmia Bharat,89.11304325583828,Terminal value: costs after 2040 included
+Delayed transition,Heidelberg Materials,77.06642100371691,Terminal value: costs after 2040 included
+Delayed transition,Holcim,52.81921094014792,Terminal value: costs after 2040 included
+Delayed transition,Huaxin Cement,100.0,Terminal value: costs after 2040 included
+Delayed transition,Semen Indonesia,100.0,Terminal value: costs after 2040 included
+Delayed transition,Shree Cement,38.48935555473975,Terminal value: costs after 2040 included
+Delayed transition,Siam Cement,39.826809704000944,Terminal value: costs after 2040 included
+Delayed transition,Taiheiyo Cement,100.0,Terminal value: costs after 2040 included
+Delayed transition,Titan Cement,100.0,Terminal value: costs after 2040 included
+Delayed transition,UltraTech Cement,62.257812443369964,Terminal value: costs after 2040 included
+Delayed transition,Vicat,100.0,Terminal value: costs after 2040 included
+Fragmented World,Ambuja Cements,14.493791440541088,Terminal value: costs after 2040 included
+Fragmented World,Anhui Conch,50.102735589502714,Terminal value: costs after 2040 included
+Fragmented World,Buzzi,50.738952323551544,Terminal value: costs after 2040 included
+Fragmented World,CEMEX,36.508326877664,Terminal value: costs after 2040 included
+Fragmented World,CNBM,10.568380314452156,Terminal value: costs after 2040 included
+Fragmented World,CRH,6.242584001379008,Terminal value: costs after 2040 included
+Fragmented World,Cementir,38.738095070827534,Terminal value: costs after 2040 included
+Fragmented World,Dalmia Bharat,16.344470380426973,Terminal value: costs after 2040 included
+Fragmented World,Heidelberg Materials,22.389920607409806,Terminal value: costs after 2040 included
+Fragmented World,Holcim,15.463556314345013,Terminal value: costs after 2040 included
+Fragmented World,Huaxin Cement,29.539143440232518,Terminal value: costs after 2040 included
+Fragmented World,Semen Indonesia,100.0,Terminal value: costs after 2040 included
+Fragmented World,Shree Cement,6.123329953149424,Terminal value: costs after 2040 included
+Fragmented World,Siam Cement,5.116084715582302,Terminal value: costs after 2040 included
+Fragmented World,Taiheiyo Cement,94.56697873478018,Terminal value: costs after 2040 included
+Fragmented World,Titan Cement,37.87269277356375,Terminal value: costs after 2040 included
+Fragmented World,UltraTech Cement,11.248038643355107,Terminal value: costs after 2040 included
+Fragmented World,Vicat,57.647291048664094,Terminal value: costs after 2040 included
+Net Zero 2050,Ambuja Cements,100.0,Terminal value: costs after 2040 included
+Net Zero 2050,Anhui Conch,100.0,Terminal value: costs after 2040 included
+Net Zero 2050,Buzzi,100.0,Terminal value: costs after 2040 included
+Net Zero 2050,CEMEX,100.0,Terminal value: costs after 2040 included
+Net Zero 2050,CNBM,100.0,Terminal value: costs after 2040 included
+Net Zero 2050,CRH,38.860464449741336,Terminal value: costs after 2040 included
+Net Zero 2050,Cementir,100.0,Terminal value: costs after 2040 included
+Net Zero 2050,Dalmia Bharat,100.0,Terminal value: costs after 2040 included
+Net Zero 2050,Heidelberg Materials,100.0,Terminal value: costs after 2040 included
+Net Zero 2050,Holcim,100.0,Terminal value: costs after 2040 included
+Net Zero 2050,Huaxin Cement,100.0,Terminal value: costs after 2040 included
+Net Zero 2050,Semen Indonesia,100.0,Terminal value: costs after 2040 included
+Net Zero 2050,Shree Cement,81.04381633961708,Terminal value: costs after 2040 included
+Net Zero 2050,Siam Cement,100.0,Terminal value: costs after 2040 included
+Net Zero 2050,Taiheiyo Cement,100.0,Terminal value: costs after 2040 included
+Net Zero 2050,Titan Cement,100.0,Terminal value: costs after 2040 included
+Net Zero 2050,UltraTech Cement,100.0,Terminal value: costs after 2040 included
+Net Zero 2050,Vicat,100.0,Terminal value: costs after 2040 included

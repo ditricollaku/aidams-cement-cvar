@@ -240,6 +240,8 @@ def clean_gem_data(gem_raw: pd.DataFrame) -> pd.DataFrame:
         sub["equity_share"] = sub["Parent"].apply(
             lambda s: _parse_equity_share(s, meta["gem_regex"])
         )
+        # Same subsidiary-stake correction as on the Climate TRACE side (cfg.SUBSIDIARY_STAKES)
+        sub["equity_share"] *= sub["Parent"].map(lambda s: cfg.subsidiary_stake(comp_name, s))
         # Keep rows with positive equity share
         sub = sub[sub["equity_share"] > 0].copy()
         sub["eq_cement_cap_mtpa"] = sub["cement_cap_mtpa"] * sub["equity_share"]

@@ -11,7 +11,9 @@ from __future__ import annotations
 
 import argparse
 import sys
+
 import pandas as pd
+from scipy import stats
 
 from src import config as cfg
 from src.data_processing import run_data_processing
@@ -26,15 +28,16 @@ from src.uncertainty import run_historical_backtest, build_uncertainty_tables
 from src.visualization import generate_all_figures
 
 
-RAW_DIR = cfg.DATA_PROCESSED.parent / "raw"
+# File names come from config.py so a renamed raw file only has to be changed in one place
+RAW_DIR = cfg.DATA_RAW
 
 REQUIRED_RAW_FILES = [
-    "gem_cement_july2026.xlsx",
-    "emissions_co2_v5_12_0.csv",
-    "ownership_v5_12_0.csv",
-    "wb_carbon_pricing.csv",
+    cfg.GEM_FILE.name,
+    cfg.CT_EMISSIONS_FILE.name,
+    cfg.CT_OWNERSHIP_FILE.name,
+    cfg.WB_CARBON_FILE.name,
 ]
-NGFS_RAW_FILE = "ngfs_downscaled_remind.xlsx"
+NGFS_RAW_FILE = cfg.NGFS_DOWNSCALED_FILE.name
 
 
 def check_required_files(refresh_ngfs: bool, refresh_financials: bool) -> None:
@@ -43,7 +46,7 @@ def check_required_files(refresh_ngfs: bool, refresh_financials: bool) -> None:
     if refresh_ngfs or not (cfg.DATA_PROCESSED / "ngfs_carbon_prices.csv").exists():
         required.append(NGFS_RAW_FILE)
     if not refresh_financials:
-        required.append("financials_cache.csv")
+        required.append(cfg.FINANCIALS_CACHE_FILE.name)
 
     missing = [RAW_DIR / fname for fname in required if not (RAW_DIR / fname).exists()]
     if missing:
@@ -80,10 +83,13 @@ def export_summary_tables(
     cfg.OUTPUT_TABLES.mkdir(parents=True, exist_ok=True)
 
     piv = summary.pivot(
-        index=["diversification_tier", "geo_hhi", "business_mix", "old_unabated_cap_share", "company"],
+        index=["diversification_tier", "geo_hhi", "business_mix", "company"],
         columns="scenario",
         values="climate_var_ev_pct",
     ).reset_index()
+    # Plant-age indicators merged separately (they can be NaN, which pivot index levels don't keep)
+    age_cols = summary.drop_duplicates("company")[["company", "old_unabated_cap_share", "age_unknown_cap_share"]]
+    piv = piv.merge(age_cols, on="company", how="left")
 
     dt_ci = mc_sum[mc_sum["scenario"] == "Delayed transition"][
         ["company", "cvar_p05_pct", "cvar_p95_pct", "prob_stranded"]
@@ -110,10 +116,10 @@ def export_summary_tables(
             "Net Zero 2050",
             "stranded_nz2050",
             "old_unabated_cap_share",
+            "age_unknown_cap_share",
         ]
-    ].round(2)
-    t1.to_csv(cfg.OUTPUT_TABLES / "table1_company_cvar.csv", index=False)
-    t1.to_latex(cfg.OUTPUT_TABLES / "table1_company_cvar.tex", index=False, float_format="%.2f")
+    ]
+    _save(t1, "table1_company_cvar")
 
     t2 = tier_df[
         [
@@ -128,24 +134,15 @@ def export_summary_tables(
             "hhi_cvar_spearman_rho",
             "hhi_cvar_spearman_pval",
         ]
-    ].round(2)
-    t2.to_csv(cfg.OUTPUT_TABLES / "table2_tier_comparison.csv", index=False)
-    t2.to_latex(cfg.OUTPUT_TABLES / "table2_tier_comparison.tex", index=False, float_format="%.2f")
-
-    t3 = port_df.round(2)
-    t3.to_csv(cfg.OUTPUT_TABLES / "table3_portfolio_risk.csv", index=False)
-    t3.to_latex(cfg.OUTPUT_TABLES / "table3_portfolio_risk.tex", index=False, float_format="%.2f")
-
-    oat_df.round(2).to_csv(cfg.OUTPUT_TABLES / "table4_oat_sensitivity.csv", index=False)
-    oat_df.round(2).to_latex(cfg.OUTPUT_TABLES / "table4_oat_sensitivity.tex", index=False, float_format="%.2f")
-
-    scen_df.round(2).to_csv(cfg.OUTPUT_TABLES / "table5_scenario_ipcc.csv", index=False)
-    scen_df.round(2).to_latex(cfg.OUTPUT_TABLES / "table5_scenario_ipcc.tex", index=False, float_format="%.2f")
+    ]
+    _save(t2, "table2_tier_comparison")
+    _save(port_df, "table3_portfolio_risk")
+    _save(oat_df, "table4_oat_sensitivity")
+    _save(scen_df, "table5_scenario_ipcc")
 
     # Table 6: does HHI still matter once EU/UK/CH ETS exposure is controlled for?
-    t6 = pd.read_csv(cfg.DATA_PROCESSED / "hhi_eu_control_regression.csv").round(3)
-    t6.to_csv(cfg.OUTPUT_TABLES / "table6_hhi_eu_control.csv", index=False)
-    t6.to_latex(cfg.OUTPUT_TABLES / "table6_hhi_eu_control.tex", index=False, float_format="%.3f")
+    t6 = pd.read_csv(cfg.DATA_PROCESSED / "hhi_eu_control_regression.csv")
+    _save(t6, "table6_hhi_eu_control", decimals=3)
 
     # Table 7: out-of-sample back-test of the emissions trend model (train 2021-2023, test 2024-2025)
     t7_panel = panel_bt.assign(series="18-company panel (company-year holdouts)")
@@ -161,6 +158,11 @@ def export_summary_tables(
     )
     t7_agg["misses"] = t7_agg["n_holdout_points"] - t7_agg["hits_inside_90"]
     t7_agg["empirical_coverage_pct"] = 100.0 * t7_agg["hits_inside_90"] / t7_agg["n_holdout_points"]
+    # Same one-sided binomial test as the panel rows (was left blank for the aggregate series)
+    t7_agg["binomial_tail_p_value"] = [
+        float(stats.binom.sf(m - 1, n, 0.10)) if m > 0 else 1.0
+        for m, n in zip(t7_agg["misses"], t7_agg["n_holdout_points"])
+    ]
     t7 = pd.concat([t7_agg, t7_panel], ignore_index=True)[
         [
             "series",
@@ -183,6 +185,7 @@ def export_summary_tables(
 
     # Table 10: Climate VaR with a common EV/EBITDA multiple (separates valuation from carbon-cost effects)
     _save(valuation_df, "table10_valuation_multiple")
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run Cement Climate VaR Pipeline")

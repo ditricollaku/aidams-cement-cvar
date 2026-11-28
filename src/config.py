@@ -133,13 +133,15 @@ COMPANY_UNIVERSE = {
     },
     "CNBM": {
         "ticker": "3323.HK",
+        # Qilianshan Cement removed from the perimeter: CNBM sold control to China Communications
+        # Construction / China Urban-Rural in Dec 2023 (Global Cement, 25 Dec 2023).
         "gem_regex": (
             r"china national building material|\bcnbm\b|sinoma|south cement|north cement|southwest cement|zhonglian"
-            r"|tianshan|nanfang|qilianshan|qingtongxia|saima|race horse"
+            r"|tianshan|nanfang|qingtongxia|saima|race horse"
         ),
         "ct_regex": (
             r"china national building material|\bcnbm\b|sinoma|south cement|north cement|southwest cement|zhonglian"
-            r"|tianshan|nanfang|qilianshan|qingtongxia|saima|race horse"
+            r"|tianshan|nanfang|qingtongxia|saima|race horse"
         ),
         "exclude_name": None,
         "hq_region": "China",
@@ -213,6 +215,40 @@ COMPANY_UNIVERSE = {
     },
 }
 
+# Effective equity stakes for subsidiaries that Climate TRACE / GEM list WITHOUT a chain back to the
+# listed parent (they would otherwise default to 100%). Patterns are matched in order against the
+# subsidiary (parent_name / GEM 'Parent') string; the first match wins. Sources:
+#   CNBM holds 84.52% of Tianshan Material (CNBM annual report shareholding chart; Tianshan disclosures)
+#   Tianshan holds 99.93% of South Cement, 95.72% of Southwest Cement, 100% of China United (Zhonglian)
+#   and Sinoma Cement (CNBM restructuring circular, 2021); 51% of Ningxia Building Materials (2023)
+#   North Cement and Sinoma Cement: assumed at the Tianshan level (no separate disclosure found)
+# Anhui Conch / Huaxin: their local cement subsidiaries are (near-)wholly owned (Conch bought out the
+# minorities of its main operating subsidiaries; non-controlling interests are ~5% of Conch's equity),
+# so no adjustment is applied to them. Verify Huaxin against its annual report if time allows.
+_TIANSHAN = 0.8452
+SUBSIDIARY_STAKES = {
+    "CNBM": [
+        (r"china national building material", 1.0),
+        (r"ningxia|saima|race horse|qingtongxia", _TIANSHAN * 0.51),
+        (r"southwest cement", _TIANSHAN * 0.9572),
+        (r"nanfang|south cement", _TIANSHAN * 0.9993),
+        (r"zhonglian|china united", _TIANSHAN * 1.0),
+        (r"sinoma", _TIANSHAN * 1.0),
+        (r"north cement", _TIANSHAN * 1.0),
+        (r"tianshan", _TIANSHAN),
+    ],
+}
+
+
+def subsidiary_stake(company: str, owner_name: str) -> float:
+    """Effective stake of `company` in a subsidiary named `owner_name` (1.0 if no rule applies)."""
+    import re as _re
+    for pattern, stake in SUBSIDIARY_STAKES.get(company, []):
+        if _re.search(pattern, str(owner_name), flags=_re.IGNORECASE):
+            return stake
+    return 1.0
+
+
 # Objective classification threshold on Geographic HHI (sum of squared country emission shares)
 # HHI < 0.50 -> "Diversified Multinational" | HHI >= 0.50 -> "Regionally Concentrated"
 HHI_DIVERSIFICATION_THRESHOLD = 0.50
@@ -284,6 +320,9 @@ OTHER_FREE_ALLOCATION_BASE = 0.50   # conservative benchmark for other carbon pr
 # Cost pass-through rate (share of carbon cost passed to customers; 1 - pass_through hits EBITDA)
 # Cement is locally traded (high transport cost), allowing moderate pass-through (~30-60%)
 PASS_THROUGH_DEFAULT = 0.40
+# EU/UK/CH producers are shielded from cheaper imports by CBAM (from 2026), so they can pass on
+# a larger share of the carbon cost than producers elsewhere. Blocs not listed use the default.
+PASS_THROUGH_BY_BLOC = {"EU_UK_CH": 0.60}
 
 # Baseline financial assumptions (overridden by company-specific WACC where beta/debt available)
 RISK_FREE_RATE = 0.040        # 4.0% USD 10Y Treasury proxy
@@ -294,6 +333,16 @@ WACC_DEFAULT = 0.080          # 8.0% fallback WACC
 
 # Annual autonomous decarbonization rate (clinker substitution + energy efficiency)
 ANNUAL_DECARB_RATE_BASE = 0.015  # 1.5%/yr baseline intensity reduction
+
+# Price-driven abatement (CCS ramp). From CCS_START_YEAR, wherever the effective carbon price exceeds
+# the CCS cost, firms capture a growing share of their emissions instead of paying for them. The
+# capturable share rises linearly from 0 in CCS_START_YEAR to CCS_MAX_SHARE in PROJECTION_END
+# (deployment is limited by build times and CO2 transport/storage). Each captured tonne costs
+# CCS_COST_USD instead of the carbon price, so the saving per tonne is (price - CCS cost).
+ABATEMENT_ENABLED = True
+CCS_COST_USD = 120.0       # US$2026/tCO2, mid-range cement CCS cost estimate (assumption)
+CCS_START_YEAR = 2030
+CCS_MAX_SHARE = 0.50       # max share of emissions captured by 2040 (assumption)
 
 # ---------------------------------------------------------------------------
 # 5. UNCERTAINTY & MONTE CARLO PARAMETERS

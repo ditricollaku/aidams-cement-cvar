@@ -65,7 +65,8 @@ def build_ct_company_panel() -> Tuple[pd.DataFrame, pd.DataFrame]:
             mask &= ~own["iso3_country"].isin(meta["exclude_iso3"])
 
         sub = own.loc[
-            mask, ["source_id", "source_name", "iso3_country", "overall_share_percent", "ownership_path"]
+            mask,
+            ["source_id", "source_name", "iso3_country", "parent_name", "overall_share_percent", "ownership_path"],
         ].copy()
         if sub.empty:
             continue
@@ -73,6 +74,11 @@ def build_ct_company_panel() -> Tuple[pd.DataFrame, pd.DataFrame]:
         sub["overall_share_percent"] = sub["overall_share_percent"].fillna(
             sub["ownership_path"].map(_known_path_share_pct)
         )
+        # Rows that start at a subsidiary with no chain back to the listed parent (e.g. CNBM's
+        # South Cement / Zhonglian plants) would otherwise count at 100%: scale them by the
+        # parent's effective stake in that subsidiary (cfg.SUBSIDIARY_STAKES)
+        stake = sub["parent_name"].map(lambda n: cfg.subsidiary_stake(comp_name, n))
+        sub["overall_share_percent"] = sub["overall_share_percent"].fillna(100.0) * stake
 
         # Deduplicate to 1 row per (company, source_id)
         dedup = (
@@ -83,7 +89,7 @@ def build_ct_company_panel() -> Tuple[pd.DataFrame, pd.DataFrame]:
                 share_pct=("overall_share_percent", "min"),
             )
         )
-        # Share still missing only if the path carries no percentage at all -> default to 100%
+        # Paths with no percentage at all were defaulted to 100% above (before the subsidiary scaling)
         dedup["equity_share"] = (dedup["share_pct"].fillna(100.0) / 100.0).clip(0.0, 1.0)
         dedup["company"] = comp_name
         matched_links.append(dedup[["company", "source_id", "equity_share"]])
@@ -275,18 +281,26 @@ def build_gem_bottom_up_and_reality_check(
     )
 
     # Stranded-asset / high-tech-risk capacity share: unabated kiln-bearing plants whose GEM
-    # plant age is >= 30 yrs (GEM reports plant age, not kiln age, so this is a proxy)
+    # plant age is >= 30 yrs (GEM reports plant age, not kiln age, so this is a proxy).
+    # Plants with unknown age are excluded from both numerator and denominator (previously they
+    # counted as young, which pushed the share to ~0 for firms with poor age coverage, e.g. CNBM);
+    # the share of kiln capacity with unknown age is reported alongside.
+    age_known = op["plant_age_yrs"].notna()
+    kiln_cap = op["eff_eq_clinker_cap_mtpa"].fillna(0.0)
+    op["kiln_cap_age_known"] = np.where(is_kiln_plant & age_known, kiln_cap, 0.0)
+    op["kiln_cap_age_unknown"] = np.where(is_kiln_plant & ~age_known, kiln_cap, 0.0)
     op["old_unabated_clink_cap"] = np.where(
-        is_kiln_plant & (~op["has_ccs"]) & (op["plant_age_yrs"].fillna(0) >= 30),
-        op["eff_eq_clinker_cap_mtpa"].fillna(0.0),
+        is_kiln_plant & (~op["has_ccs"]) & age_known & (op["plant_age_yrs"] >= 30),
+        kiln_cap,
         0.0,
     )
+    op["is_kiln_plant"] = is_kiln_plant
 
     gem_agg = (
         op.groupby("company", as_index=False)
         .agg(
             gem_op_plants=("GEM plant ID", "count"),
-            gem_kiln_plants=("Plant type", lambda s: s.isin(["integrated", "clinker only"]).sum()),
+            gem_kiln_plants=("is_kiln_plant", "sum"),
             gem_eq_cement_cap_mtpa=("eq_cement_cap_mtpa", "sum"),
             gem_eff_clinker_cap_mtpa=("eff_eq_clinker_cap_mtpa", "sum"),
             gem_est_emissions_2025_mt=("gem_est_emissions_mt", "sum"),
@@ -294,12 +308,18 @@ def build_gem_bottom_up_and_reality_check(
             gem_alt_fuel_share=("has_alt_fuel", "mean"),
             gem_mean_plant_age=("plant_age_yrs", "mean"),
             old_unabated_clink_cap=("old_unabated_clink_cap", "sum"),
+            kiln_cap_age_known=("kiln_cap_age_known", "sum"),
+            kiln_cap_age_unknown=("kiln_cap_age_unknown", "sum"),
         )
     )
     gem_agg["old_unabated_cap_share"] = np.where(
-        gem_agg["gem_eff_clinker_cap_mtpa"] > 0,
-        gem_agg["old_unabated_clink_cap"] / gem_agg["gem_eff_clinker_cap_mtpa"],
-        0.0,
+        gem_agg["kiln_cap_age_known"] > 0,
+        gem_agg["old_unabated_clink_cap"] / gem_agg["kiln_cap_age_known"],
+        np.nan,
+    )
+    total_kiln = gem_agg["kiln_cap_age_known"] + gem_agg["kiln_cap_age_unknown"]
+    gem_agg["age_unknown_cap_share"] = np.where(
+        total_kiln > 0, gem_agg["kiln_cap_age_unknown"] / total_kiln, np.nan
     )
 
     # Reality-check merge: Climate TRACE vs GEM bottom-up

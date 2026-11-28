@@ -1,13 +1,13 @@
 scenario,portfolio_id,portfolio,equal_weighted_cvar_ev_pct,ev_weighted_cvar_ev_pct,cross_firm_cvar_std_pct,max_single_firm_cvar_pct,n_stranded,most_exposed_firm
-Current Policies,A,Portfolio A: Diversified Multinationals (9 firms),13.504288190544013,7.522761212919981,6.983093323241983,23.39744061310093,0,Buzzi
-Current Policies,B,Portfolio B: Regionally Concentrated (9 firms),9.247294521043335,3.190668490044038,16.331329944340073,50.57952342448928,0,Semen Indonesia
-Current Policies,C,"Portfolio C: Full Universe, Equal-Weighted (18 firms)",11.375791355793675,5.994425786258653,12.379671236858204,50.57952342448928,0,Semen Indonesia
-Delayed transition,A,Portfolio A: Diversified Multinationals (9 firms),65.90260809276462,35.01173871858676,33.645098480337,100.0,2,Taiheiyo Cement
-Delayed transition,B,Portfolio B: Regionally Concentrated (9 firms),48.13057414590981,33.77389996302067,40.613276481424705,100.0,2,Semen Indonesia
-Delayed transition,C,"Portfolio C: Full Universe, Equal-Weighted (18 firms)",57.01659111933722,34.57503688793664,37.316413660512694,100.0,4,Semen Indonesia
-Net Zero 2050,A,Portfolio A: Diversified Multinationals (9 firms),92.80827613734746,77.81025339133436,21.575171587957616,100.0,8,Cementir
-Net Zero 2050,B,Portfolio B: Regionally Concentrated (9 firms),79.88935650313758,73.47870031774623,20.888522982498124,100.0,4,Semen Indonesia
-Net Zero 2050,C,"Portfolio C: Full Universe, Equal-Weighted (18 firms)",86.34881632024252,76.28210834959258,21.64634264969979,100.0,12,Semen Indonesia
-Fragmented World,A,Portfolio A: Diversified Multinationals (9 firms),18.71377205143837,10.104212474875226,9.730301932095747,30.901384639273555,0,Buzzi
-Fragmented World,B,Portfolio B: Regionally Concentrated (9 firms),10.787971368281903,4.779800338213634,15.81107250846488,50.57952342448928,0,Semen Indonesia
-Fragmented World,C,"Portfolio C: Full Universe, Equal-Weighted (18 firms)",14.750871709860137,8.225792917594095,13.372563528650515,50.57952342448928,0,Semen Indonesia
+Current Policies,A,Portfolio A: Diversified Multinationals (9 firms),10.876608628325002,5.850154178717589,5.532349173285184,17.411813676083874,0,Buzzi
+Current Policies,B,Portfolio B: Regionally Concentrated (9 firms),9.133095062545381,2.996484901282243,16.372914970198593,50.57952342448928,0,Semen Indonesia
+Current Policies,C,"Portfolio C: Full Universe, Equal-Weighted (18 firms)",10.004851845435192,4.843397368169893,11.889474173217444,50.57952342448928,0,Semen Indonesia
+Delayed transition,A,Portfolio A: Diversified Multinationals (9 firms),47.476674606245915,23.781930230741388,27.458241536091492,94.48226410314396,0,Taiheiyo Cement
+Delayed transition,B,Portfolio B: Regionally Concentrated (9 firms),44.83015896363091,29.579196122246938,39.47990343525593,100.0,2,Semen Indonesia
+Delayed transition,C,"Portfolio C: Full Universe, Equal-Weighted (18 firms)",46.1534167849384,25.827169658091716,33.017340035022876,100.0,2,Semen Indonesia
+Net Zero 2050,A,Portfolio A: Diversified Multinationals (9 firms),86.40821658107072,62.63697623384383,26.36302505505053,100.0,6,Cementir
+Net Zero 2050,B,Portfolio B: Regionally Concentrated (9 firms),68.69392297741892,60.23022421765493,30.259554570478784,100.0,4,Semen Indonesia
+Net Zero 2050,C,"Portfolio C: Full Universe, Equal-Weighted (18 firms)",77.55106977924483,61.787889059392,29.000284738257058,100.0,10,Semen Indonesia
+Fragmented World,A,Portfolio A: Diversified Multinationals (9 firms),15.621830694872118,8.133597237155472,8.788016098192337,30.376729835872727,0,Taiheiyo Cement
+Fragmented World,B,Portfolio B: Regionally Concentrated (9 firms),10.661443292377026,4.564653294773198,15.868657244904508,50.57952342448928,0,Semen Indonesia
+Fragmented World,C,"Portfolio C: Full Universe, Equal-Weighted (18 firms)",13.141636993624575,6.87449596397449,12.702645791815389,50.57952342448928,0,Semen Indonesia
