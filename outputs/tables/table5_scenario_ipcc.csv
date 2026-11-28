@@ -1,5 +1,5 @@
 scenario,global_ew_cvar_median_pct,global_ew_p05_pct,global_ew_p95_pct,within_scen_90_width_pct,multinational_ew_median_pct,regional_ew_median_pct,prob_regional_gt_multinational,ipcc_regional_gt_multinational,prob_global_cvar_gt_25pct,ipcc_global_cvar_gt_25pct
-Current Policies,11.66,8.73,15.33,6.6,13.84,9.45,0.0,exceptionally unlikely (0-1%),0.0,exceptionally unlikely (0-1%)
-Delayed transition,56.91,46.67,64.91,18.25,65.62,48.24,0.0,exceptionally unlikely (0-1%),1.0,virtually certain (99-100%)
-Net Zero 2050,86.62,80.06,93.13,13.07,92.65,80.73,0.02,very unlikely (1-10%),1.0,virtually certain (99-100%)
-Fragmented World,15.12,11.29,20.03,8.74,19.19,11.04,0.0,exceptionally unlikely (0-1%),0.0,exceptionally unlikely (0-1%)
+Current Policies,10.71,7.85,14.21,6.36,12.03,9.33,0.04,very unlikely (1-10%),0.0,exceptionally unlikely (0-1%)
+Delayed transition,47.07,37.5,57.25,19.75,49.04,45.3,0.26,unlikely (10-33%),1.0,virtually certain (99-100%)
+Net Zero 2050,78.17,71.12,84.78,13.66,87.13,69.18,0.0,exceptionally unlikely (0-1%),1.0,virtually certain (99-100%)
+Fragmented World,13.91,10.23,18.61,8.38,16.9,10.91,0.0,exceptionally unlikely (0-1%),0.0,exceptionally unlikely (0-1%)

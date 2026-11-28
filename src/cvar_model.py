@@ -114,21 +114,30 @@ def load_wb_carbon_price_floors() -> Dict[str, float]:
 # 2. JURISDICTIONAL FREE-ALLOCATION SCHEDULE
 # ---------------------------------------------------------------------------
 def get_free_allocation_share(
-    iso3: str, year: int, scenario: str, cn_in_as_other: bool = False
+    iso3: str,
+    year: int,
+    scenario: str,
+    cn_in_as_other: bool = False,
+    benchmark: bool = cfg.BENCHMARK_FREE_ALLOCATION,
 ) -> float:
     """
     Return the fraction (0.0-1.0) of cement emissions exempt from carbon pricing
     via free allowances or intensity-based benchmarks in (iso3, year, scenario).
     cn_in_as_other=True is a robustness switch that applies the generic 'Other
     jurisdictions' path to China and India instead of their assumed benchmarks.
+    benchmark=False drops the benchmark gap in EU/UK/CH (free share = CBAM factor only).
     """
-    # EU / UK / Swiss ETS: official CBAM free-allocation phase-out (97.5% -> 0% by 2034)
+    # EU / UK / Swiss ETS: benchmark-based free allocation x CBAM phase-out factor
+    # (EU: 97.5% in 2026 -> 0% from 2034; UK: same path one year later, 0% from 2035)
     if iso3 in cfg.EU_UK_CH_ETS_ISO3:
-        if year <= 2026:
-            return cfg.EU_FREE_ALLOCATION_SCHEDULE[2026]
-        if year >= 2034:
-            return 0.0
-        return cfg.EU_FREE_ALLOCATION_SCHEDULE[year]
+        is_uk = iso3 in cfg.UK_ISO3
+        schedule = cfg.UK_FREE_ALLOCATION_SCHEDULE if is_uk else cfg.EU_FREE_ALLOCATION_SCHEDULE
+        first, last = min(schedule), max(schedule)
+        factor = schedule[min(max(year, first), last)]
+        if not benchmark:
+            return factor
+        bench = cfg.CLINKER_BENCHMARK_UK.get(year, cfg.CLINKER_BENCHMARK_EU) if is_uk else cfg.CLINKER_BENCHMARK_EU
+        return factor * min(1.0, bench / cfg.EU_CLINKER_INTENSITY)
 
     progress = min(1.0, max(0.0, (year - 2026) / (2040 - 2026)))
     strict_policy = scenario in {"Delayed transition", "Net Zero 2050"}
@@ -159,8 +168,36 @@ def get_free_allocation_share(
 # ---------------------------------------------------------------------------
 # 3. DETERMINISTIC CLIMATE VaR & ANNUAL CARBON COST TRAJECTORIES
 # ---------------------------------------------------------------------------
+def pass_through_for(bloc: str) -> float:
+    """Baseline cost pass-through rate for a carbon-pricing bloc (EU/UK/CH higher because of CBAM)."""
+    return cfg.PASS_THROUGH_BY_BLOC.get(bloc, cfg.PASS_THROUGH_DEFAULT)
+
+
+def abated_share(year: int, price: float, enabled: bool = cfg.ABATEMENT_ENABLED) -> float:
+    """
+    Share of emissions captured (CCS ramp): 0 before cfg.CCS_START_YEAR or when the carbon price is
+    below cfg.CCS_COST_USD; otherwise rises linearly to cfg.CCS_MAX_SHARE by cfg.PROJECTION_END.
+    """
+    if not enabled or year < cfg.CCS_START_YEAR or price <= cfg.CCS_COST_USD:
+        return 0.0
+    ramp = (year - cfg.CCS_START_YEAR) / max(1, cfg.PROJECTION_END - cfg.CCS_START_YEAR)
+    return cfg.CCS_MAX_SHARE * min(1.0, max(0.0, ramp))
+
+
+def load_cvar_inputs() -> Dict[str, object]:
+    """Read every input compute_climate_var needs once, so repeated runs don't re-read the files."""
+    return {
+        "ct_ccy": pd.read_csv(cfg.DATA_PROCESSED / "ct_company_country_year.csv"),
+        "geo_df": pd.read_csv(cfg.DATA_PROCESSED / "company_geo_profile.csv"),
+        "reality_df": pd.read_csv(cfg.DATA_PROCESSED / "emissions_reality_check.csv"),
+        "ngfs_df": pd.read_csv(cfg.DATA_PROCESSED / "ngfs_carbon_prices.csv"),
+        "fin_df": pd.read_csv(cfg.FINANCIALS_CACHE_FILE),
+        "wb_floors": load_wb_carbon_price_floors(),
+    }
+
+
 def compute_climate_var(
-    pass_through: float = cfg.PASS_THROUGH_DEFAULT,
+    pass_through: float | None = None,
     decarb_rate: float = cfg.ANNUAL_DECARB_RATE_BASE,
     emissions_mult: float = 1.0,
     price_mult: float = 1.0,
@@ -168,6 +205,11 @@ def compute_climate_var(
     fixed_price: float | None = None,
     explicit_prices_only: bool = False,
     cn_in_fa_as_other: bool = False,
+    abatement: bool = cfg.ABATEMENT_ENABLED,
+    terminal_value: bool = False,
+    ev_incl_minority: bool = False,
+    benchmark_free_allocation: bool = cfg.BENCHMARK_FREE_ALLOCATION,
+    inputs: Dict[str, object] | None = None,
 ) -> Tuple[pd.DataFrame, pd.DataFrame]:
     """
     Compute annual unpassed carbon costs (2026-2040) and discounted Climate VaR
@@ -179,14 +221,24 @@ def compute_climate_var(
                             carbon price (no World Bank floor) pay nothing: the NGFS shadow price is
                             not treated as a cash cost there
       cn_in_fa_as_other     China/India follow the generic free-allocation path
+      pass_through          one rate for every country (None = regional rates, cfg.PASS_THROUGH_BY_BLOC)
+      abatement             price-driven CCS ramp from 2030 (cfg.CCS_*); False = pay for every tonne
+      terminal_value        add the PV of costs after 2040 (2040 cost continued as a perpetuity that
+                            keeps declining at decarb_rate) to the Climate VaR numerator
+      ev_incl_minority      add non-controlling interests to EV (needs minority_interest_usd_m in the
+                            financials cache, see scripts/fetch_minority_interest.py)
+      benchmark_free_allocation  EU/UK/CH free share = (benchmark / kiln intensity) x CBAM factor;
+                            False = CBAM factor only
+      inputs                output of load_cvar_inputs(); loaded from disk if None
     """
-    ct_ccy = pd.read_csv(cfg.DATA_PROCESSED / "ct_company_country_year.csv")
-    geo_df = pd.read_csv(cfg.DATA_PROCESSED / "company_geo_profile.csv")
-    reality_df = pd.read_csv(cfg.DATA_PROCESSED / "emissions_reality_check.csv")
-    ngfs_df = pd.read_csv(cfg.DATA_PROCESSED / "ngfs_carbon_prices.csv")
-    fin_df = pd.read_csv(cfg.FINANCIALS_CACHE_FILE)
-
-    wb_floors = load_wb_carbon_price_floors()
+    if inputs is None:
+        inputs = load_cvar_inputs()
+    ct_ccy = inputs["ct_ccy"].copy()
+    geo_df = inputs["geo_df"].copy()
+    reality_df = inputs["reality_df"].copy()
+    ngfs_df = inputs["ngfs_df"].copy()
+    fin_df = inputs["fin_df"].copy()
+    wb_floors = inputs["wb_floors"]
 
     # Base-year (2025) equity-weighted emissions by (company, iso3_country)
     base_em = ct_ccy[ct_ccy["year"] == cfg.BASE_YEAR][
@@ -211,6 +263,7 @@ def compute_climate_var(
 
     proj_years = list(range(cfg.PROJECTION_START, cfg.PROJECTION_END + 1))
     shadow_only_scenarios = {"Current Policies", "Fragmented World"}
+    ngfs_fallback = set()  # (scenario, iso3) pairs priced at the global median (no NGFS series)
 
     # Build annual panel across (scenario, company, iso3_country, year)
     panel_rows = []
@@ -223,6 +276,8 @@ def compute_climate_var(
             bloc = price_bloc(iso)
             no_explicit_price = explicit_prices_only and (scen in shadow_only_scenarios) and (iso not in wb_floors)
 
+            pt = pass_through if pass_through is not None else pass_through_for(bloc)
+
             for yr in proj_years:
                 dt = yr - cfg.BASE_YEAR
                 em_t = e0 * ((1.0 - decarb_rate) ** dt)
@@ -232,17 +287,26 @@ def compute_climate_var(
                 elif no_explicit_price:
                     eff_price = 0.0
                 else:
+                    if (scen, iso, yr) not in ngfs_lookup:
+                        ngfs_fallback.add((scen, iso))
                     ngfs_p = ngfs_lookup.get(
                         (scen, iso, yr), ngfs_global_med.get((scen, yr), 0.0)
                     )
                     eff_price = max(wb_floor, float(ngfs_p)) * price_mult
                 free_share = get_free_allocation_share(
-                    iso, yr, scen, cn_in_as_other=cn_in_fa_as_other
+                    iso, yr, scen, cn_in_as_other=cn_in_fa_as_other,
+                    benchmark=benchmark_free_allocation,
                 )
 
-                # Unpassed carbon cost in USD millions (Mt * USD/t = USD millions)
+                # Carbon cost before pass-through in USD millions (Mt * USD/t = USD millions)
                 gross_cost_m = em_t * eff_price * (1.0 - free_share)
-                net_ebitda_hit_m = gross_cost_m * (1.0 - pass_through)
+                # Price-driven abatement: each captured tonne costs the CCS cost instead of the
+                # carbon price (abating also frees allowances), floored at zero
+                a_share = abated_share(yr, eff_price, enabled=abatement)
+                abated_mt = em_t * a_share
+                saving_m = abated_mt * (eff_price - cfg.CCS_COST_USD) if a_share > 0 else 0.0
+                gross_cost_m = max(0.0, gross_cost_m - saving_m)
+                net_ebitda_hit_m = gross_cost_m * (1.0 - pt)
 
                 panel_rows.append(
                     {
@@ -254,18 +318,25 @@ def compute_climate_var(
                         "emissions_mt": em_t,
                         "eff_carbon_price_usd": eff_price,
                         "free_alloc_share": free_share,
+                        "pass_through": pt,
+                        "abated_mt": abated_mt,
                         "gross_carbon_cost_usd_m": gross_cost_m,
                         "net_carbon_cost_usd_m": net_ebitda_hit_m,
                     }
                 )
 
     annual_ccy = pd.DataFrame(panel_rows)
+    if fixed_price is None:
+        pd.DataFrame(sorted(ngfs_fallback), columns=["scenario", "iso3_country"]).to_csv(
+            cfg.DATA_PROCESSED / "ngfs_fallback_countries.csv", index=False
+        )
 
     # Aggregate to (scenario, company, year)
     annual_comp = (
         annual_ccy.groupby(["scenario", "company", "year"], as_index=False)
         .agg(
             emissions_mt=("emissions_mt", "sum"),
+            abated_mt=("abated_mt", "sum"),
             gross_carbon_cost_usd_m=("gross_carbon_cost_usd_m", "sum"),
             net_carbon_cost_usd_m=("net_carbon_cost_usd_m", "sum"),
         )
@@ -306,11 +377,23 @@ def compute_climate_var(
                 "gem_eq_cement_cap_mtpa",
                 "gem_ccs_plants",
                 "old_unabated_cap_share",
+                "age_unknown_cap_share",
             ]
         ],
         on="company",
         how="left",
     )
+
+    if ev_incl_minority:
+        if "minority_interest_usd_m" not in meta_cols.columns:
+            raise ValueError("ev_incl_minority=True needs minority_interest_usd_m in financials_cache.csv")
+        meta_cols["enterprise_value_usd_m"] = meta_cols["enterprise_value_usd_m"] + meta_cols[
+            "minority_interest_usd_m"
+        ].fillna(0.0)
+
+    missing = set(cfg.COMPANY_UNIVERSE) - set(meta_cols["company"])
+    if missing:
+        raise ValueError(f"Companies dropped by the financial/geo merge: {sorted(missing)}")
 
     annual_comp = annual_comp.merge(meta_cols, on="company", how="inner")
     annual_comp["eff_wacc"] = effective_discount_rate(annual_comp["wacc"], wacc_shift)
@@ -328,11 +411,23 @@ def compute_climate_var(
         100.0 * annual_comp["net_carbon_cost_usd_m"] / annual_comp["ebitda_usd_m"]
     )
 
+    # Terminal value (diagnostic; added to the numerator only if terminal_value=True): the 2040
+    # after-tax unpassed cost continued forever, declining at decarb_rate, valued at end-2040:
+    # TV_2040 = C_2040 * (1 - d) / (r + d), then discounted with the 2040 discount factor
+    last = annual_comp[annual_comp["year"] == cfg.PROJECTION_END]
+    pv_tv = (
+        last["net_carbon_cost_after_tax_usd_m"] * (1.0 - decarb_rate)
+        / (last["eff_wacc"] + decarb_rate)
+        / last["disc_factor"]
+    )
+    tv_df = last[["scenario", "company"]].assign(pv_terminal_value_usd_m=pv_tv.to_numpy())
+
     # Aggregate across 2026-2040 into Company-Scenario Climate VaR summary
     summary = (
         annual_comp.groupby(["scenario", "company"], as_index=False)
         .agg(
             pv_transition_cost_usd_m=("pv_net_cost_usd_m", "sum"),
+            cum_abated_mt=("abated_mt", "sum"),
             cum_undiscounted_cost_usd_m=("net_carbon_cost_usd_m", "sum"),
             peak_annual_cost_usd_m=("net_carbon_cost_usd_m", "max"),
             peak_ebitda_at_risk_pct=("ebitda_at_risk_pct", "max"),
@@ -351,6 +446,9 @@ def compute_climate_var(
     )
 
     summary = summary.merge(y2030, on=["scenario", "company"], how="left")
+    summary = summary.merge(tv_df, on=["scenario", "company"], how="left")
+    if terminal_value:
+        summary["pv_transition_cost_usd_m"] += summary["pv_terminal_value_usd_m"]
     summary = summary.merge(meta_cols, on="company", how="inner")
 
     # Core Climate VaR metrics
@@ -546,7 +644,7 @@ def _group_stats(summary: pd.DataFrame) -> Dict[str, float]:
     }
 
 
-def run_price_sweep() -> pd.DataFrame:
+def run_price_sweep(inputs: Dict[str, object] | None = None) -> pd.DataFrame:
     """
     Flat carbon price US$50-150/tCO2 (constant 2026-2040, every jurisdiction), evaluated under
     the two free-allocation regimes in the model: the current-policy path (EU CBAM schedule,
@@ -556,9 +654,10 @@ def run_price_sweep() -> pd.DataFrame:
         "Current Policies": "Current-policy free allocation",
         "Net Zero 2050": "Strict free allocation",
     }
+    inputs = inputs or load_cvar_inputs()
     rows, company_rows = [], []
     for price in cfg.PRICE_SWEEP_USD:
-        summ, _ = compute_climate_var(fixed_price=price)
+        summ, _ = compute_climate_var(fixed_price=price, inputs=inputs)
         for scen, regime in regimes.items():
             sub = summ[summ["scenario"] == scen]
             rows.append({"carbon_price_usd": price, "free_allocation": regime, **_group_stats(sub)})
@@ -581,17 +680,33 @@ def run_price_sweep() -> pd.DataFrame:
     return sweep
 
 
-def run_robustness_variants(baseline: pd.DataFrame) -> pd.DataFrame:
+def run_robustness_variants(
+    baseline: pd.DataFrame, inputs: Dict[str, object] | None = None
+) -> pd.DataFrame:
     """Re-run the model under alternative assumptions and compare group-level results."""
+    inputs = inputs or load_cvar_inputs()
+
+    def run(**kwargs) -> pd.DataFrame:
+        return compute_climate_var(inputs=inputs, **kwargs)[0]
+
     variants = {
         "Baseline": baseline,
-        "Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)": compute_climate_var(
+        "Explicit carbon prices only (CP/FW: no NGFS shadow price where none is implemented)": run(
             explicit_prices_only=True
-        )[0],
-        "China/India free allocation = generic 'Other' path": compute_climate_var(
-            cn_in_fa_as_other=True
-        )[0],
+        ),
+        "China/India free allocation = generic 'Other' path": run(cn_in_fa_as_other=True),
+        "No abatement (firms pay for every tonne, as in the earlier model)": run(abatement=False),
+        f"Uniform pass-through ({cfg.PASS_THROUGH_DEFAULT:.0%} everywhere)": run(
+            pass_through=cfg.PASS_THROUGH_DEFAULT
+        ),
+        "EU/UK/CH free allocation = CBAM factor only (no benchmark gap)": run(
+            benchmark_free_allocation=False
+        ),
+        "Terminal value: costs after 2040 included": run(terminal_value=True),
     }
+    fin = inputs["fin_df"]
+    if "minority_interest_usd_m" in fin.columns and fin["minority_interest_usd_m"].notna().any():
+        variants["EV incl. non-controlling interests"] = run(ev_incl_minority=True)
     rows, company_rows = [], []
     for label, summ in variants.items():
         for scen in cfg.NGFS_SCENARIOS:
@@ -671,6 +786,12 @@ def run_cvar_model() -> Tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataF
     tier_comp, portfolio_comp = analyze_tier_and_portfolio_risk(summary)
 
     cfg.DATA_PROCESSED.mkdir(parents=True, exist_ok=True)
+    fb = pd.read_csv(cfg.DATA_PROCESSED / "ngfs_fallback_countries.csv")
+    if not fb.empty:
+        print(
+            "  NOTE: no NGFS price series for "
+            f"{', '.join(sorted(fb['iso3_country'].unique()))}; global median price used."
+        )
     summary.to_csv(cfg.DATA_PROCESSED / "company_cvar_summary.csv", index=False)
     annual_comp.to_parquet(cfg.DATA_PROCESSED / "company_cvar_annual.parquet", index=False)
     tier_comp.to_csv(cfg.DATA_PROCESSED / "tier_cvar_comparison.csv", index=False)

@@ -11,7 +11,7 @@ import pandas as pd
 from scipy import stats
 
 from src import config as cfg
-from src.cvar_model import after_tax_factor, effective_discount_rate
+from src.cvar_model import after_tax_factor, effective_discount_rate, pass_through_for
 
 
 # ---------------------------------------------------------------------------
@@ -43,6 +43,12 @@ def fit_predict(
     """
     Fit OLS ('linear' or 'loglinear') on `train` (columns: year, value) and return
     a DataFrame for the next `horizon` years with columns: year, mean, lo, hi.
+
+    model='projection_rule' back-tests the rule actually used in the Climate VaR projection:
+    last observed value declining at cfg.ANNUAL_DECARB_RATE_BASE per year (no parameters are
+    estimated). Its interval uses the RMS of the training-period log changes around that fixed
+    decline, scaled by sqrt(h) (random walk around the fixed drift), with a Student-t critical
+    value on len(changes) degrees of freedom.
     """
     df_tr = train.sort_values("year").reset_index(drop=True)
     y_raw = df_tr["value"].to_numpy(dtype=float)
@@ -50,6 +56,25 @@ def fit_predict(
     n = len(df_tr)
     if n < 3:
         raise ValueError("Need at least 3 observations for Student-t prediction interval.")
+
+    if model == "projection_rule":
+        if np.any(y_raw <= 0):
+            raise ValueError("projection_rule requires strictly positive values.")
+        drift = np.log(1.0 - cfg.ANNUAL_DECARB_RATE_BASE)
+        dev = np.diff(np.log(y_raw)) - drift
+        s_err = float(np.sqrt(np.mean(dev ** 2)))
+        t_crit = float(stats.t.ppf(1.0 - (1.0 - level) / 2.0, df=len(dev)))
+        h = np.arange(1, horizon + 1, dtype=float)
+        log_mean = np.log(y_raw[-1]) + drift * h
+        half = t_crit * s_err * np.sqrt(h)
+        return pd.DataFrame(
+            {
+                "year": (yrs[-1] + h).astype(int),
+                "mean": np.exp(log_mean),
+                "lo": np.exp(log_mean - half),
+                "hi": np.exp(log_mean + half),
+            }
+        )
 
     if model == "loglinear":
         if np.any(y_raw <= 0):
@@ -100,6 +125,10 @@ def fit_predict(
     )
 
 
+# 'projection_rule' is the rule the Climate VaR projection uses (see fit_predict)
+BACKTEST_MODELS = ["linear", "loglinear", "projection_rule"]
+
+
 def run_historical_backtest(level: float = 0.90) -> Tuple[pd.DataFrame, pd.DataFrame]:
     """
     Back-test 90% prediction intervals on complete Climate TRACE years (2021-2025):
@@ -119,7 +148,7 @@ def run_historical_backtest(level: float = 0.90) -> Tuple[pd.DataFrame, pd.DataF
     test_agg = agg_series[agg_series["year"] >= 2024]
 
     agg_rows = []
-    for mod in ["linear", "loglinear"]:
+    for mod in BACKTEST_MODELS:
         pred = fit_predict(train_agg, horizon=2, model=mod, level=level).merge(
             test_agg, on="year"
         )
@@ -136,7 +165,7 @@ def run_historical_backtest(level: float = 0.90) -> Tuple[pd.DataFrame, pd.DataF
         .rename(columns={"eq_emissions_mt": "value"})
     )
     panel_records = []
-    for mod in ["linear", "loglinear"]:
+    for mod in BACKTEST_MODELS:
         hits = 0
         total = 0
         for comp, grp in comp_yr.groupby("company"):
@@ -207,7 +236,8 @@ def run_monte_carlo_cvar(
     18 companies, 4 carbon-pricing blocs and 15 projection years (2026-2040).
 
     Dependence structure (see config):
-      - pass-through and emissions multipliers: one draw PER FIRM (correlation MC_FIRM_CORR)
+      - pass-through shift and emissions multiplier: one draw PER FIRM (correlation MC_FIRM_CORR);
+        the pass-through draw shifts each bloc's baseline rate (cfg.PASS_THROUGH_BY_BLOC)
       - carbon-price multiplier: one draw PER PRICING BLOC (correlation MC_PRICE_BLOC_CORR),
         applied to each firm's costs in that bloc
       - WACC shock: systematic, common to all firms (market-wide rate risk)
@@ -246,37 +276,42 @@ def run_monte_carlo_cvar(
 
     rng = np.random.default_rng(seed)
 
-    if vary_pass_through:
-        pt = _correlated_triangular(rng, n_draws, C, cfg.MC_PASS_THROUGH_TRIANGULAR, cfg.MC_FIRM_CORR)
-    else:
-        pt = np.full((n_draws, C), cfg.PASS_THROUGH_DEFAULT)
+    # Always draw every input in the same order, then switch off the ones not varied.
+    # This keeps common random numbers across the joint run and the OAT runs: e.g. the
+    # "price only" run uses exactly the price draws of the joint run, so OAT widths are
+    # directly comparable to the joint width (otherwise each OAT run gets different draws
+    # because switched-off inputs no longer consume the RNG stream).
+    pt_draw = _correlated_triangular(rng, n_draws, C, cfg.MC_PASS_THROUGH_TRIANGULAR, cfg.MC_FIRM_CORR)
+    em_mult = _correlated_triangular(rng, n_draws, C, cfg.MC_EMISSIONS_MULT_TRIANGULAR, cfg.MC_FIRM_CORR)
+    pr_mult = _correlated_triangular(rng, n_draws, B, cfg.MC_CARBON_PRICE_MULT_TRIANGULAR, cfg.MC_PRICE_BLOC_CORR)
+    w_shift = rng.normal(0.0, cfg.MC_WACC_STD, size=n_draws)
 
-    if vary_emissions:
-        em_mult = _correlated_triangular(rng, n_draws, C, cfg.MC_EMISSIONS_MULT_TRIANGULAR, cfg.MC_FIRM_CORR)
-    else:
+    # Pass-through uncertainty is a per-firm SHIFT around each bloc's baseline rate
+    # (EU/UK/CH 60%, others 40%): shift = draw - mode of MC_PASS_THROUGH_TRIANGULAR
+    pt_shift = pt_draw - cfg.MC_PASS_THROUGH_TRIANGULAR[1]
+    if not vary_pass_through:
+        pt_shift = np.zeros((n_draws, C))
+    if not vary_emissions:
         em_mult = np.ones((n_draws, C))
-
-    if vary_price:
-        pr_mult = _correlated_triangular(rng, n_draws, B, cfg.MC_CARBON_PRICE_MULT_TRIANGULAR, cfg.MC_PRICE_BLOC_CORR)
-    else:
+    if not vary_price:
         pr_mult = np.ones((n_draws, B))
-
-    if vary_wacc:
-        w_shift = rng.normal(0.0, cfg.MC_WACC_STD, size=n_draws)
-    else:
+    if not vary_wacc:
         w_shift = np.zeros(n_draws)
+
+    base_pt_b = np.array([pass_through_for(b) for b in blocs])
+    # Unpassed share of each bloc's cost, per draw and firm: shape (N, C, B)
+    unpassed = 1.0 - np.clip(base_pt_b[None, None, :] + pt_shift[:, :, None], 0.0, 1.0)
 
     # Effective (real, clipped) discount factors: shape (N, C, T) -- same convention as cvar_model
     eff_wacc = effective_discount_rate(wacc_c[None, :], w_shift[:, None])
     inv_disc = 1.0 / (1.0 + eff_wacc[:, :, None]) ** dt_t[None, None, :]
 
-    # Firm-level multiplier on unpassed cost (pre-tax): shape (N, C)
-    firm_mult = em_mult * (1.0 - pt)
-
-    # PV of after-tax unpassed cost: shape (N, S, C)
+    # PV of after-tax unpassed cost: shape (N, S, C).
+    # Note: gross_tensor is the deterministic cost AFTER abatement; the price multiplier scales it
+    # linearly, i.e. abatement decisions are held at their deterministic (unshocked) levels.
     pv_cost = (
-        np.einsum("sctb,nct,nb->nsc", gross_tensor, inv_disc, pr_mult, optimize=True)
-        * firm_mult[:, None, :]
+        np.einsum("sctb,nct,nb,ncb->nsc", gross_tensor, inv_disc, pr_mult, unpassed, optimize=True)
+        * em_mult[:, None, :]
         * after_tax_factor()
     )
 
@@ -286,12 +321,15 @@ def run_monte_carlo_cvar(
 
     # 2030 EBITDA-at-Risk (%, pre-tax): shape (N, S, C)
     idx_2030 = years.index(2030)
-    cost_2030 = np.einsum("scb,nb->nsc", gross_tensor[:, :, idx_2030, :], pr_mult) * firm_mult[:, None, :]
+    cost_2030 = (
+        np.einsum("scb,nb,ncb->nsc", gross_tensor[:, :, idx_2030, :], pr_mult, unpassed, optimize=True)
+        * em_mult[:, None, :]
+    )
     ebitda_2030_draws = 100.0 * cost_2030 / ebitda_c[None, None, :]
 
     # Annual universe-wide unpassed (pre-tax) cost, USD millions: shape (N, S, T)
     annual_total_cost_draws = np.einsum(
-        "sctb,nb,nc->nst", gross_tensor, pr_mult, firm_mult, optimize=True
+        "sctb,nb,ncb,nc->nst", gross_tensor, pr_mult, unpassed, em_mult, optimize=True
     )
 
     return {
@@ -352,7 +390,7 @@ def build_uncertainty_tables() -> Tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame
     s_idx = scenarios.index("Delayed transition")
     oat_configs = [
         ("All Inputs Varying (Joint MC)", dict(vary_pass_through=True, vary_emissions=True, vary_price=True, vary_wacc=True)),
-        ("Pass-Through Rate Only (θ ~ Tri[0.15, 0.40, 0.65], per firm)", dict(vary_pass_through=True, vary_emissions=False, vary_price=False, vary_wacc=False)),
+        ("Pass-Through Rate Only (shift ~ Tri[-0.25, 0, +0.25] on regional rate, per firm)", dict(vary_pass_through=True, vary_emissions=False, vary_price=False, vary_wacc=False)),
         ("Carbon Price Multiplier Only (Tri[0.75, 1.00, 1.30], per bloc)", dict(vary_pass_through=False, vary_emissions=False, vary_price=True, vary_wacc=False)),
         ("Emissions / Utilization Only (Tri[0.85, 1.00, 1.20], per firm)", dict(vary_pass_through=False, vary_emissions=True, vary_price=False, vary_wacc=False)),
         ("Discount Rate / WACC Only (N(0, 1.2%), common shock)", dict(vary_pass_through=False, vary_emissions=False, vary_price=False, vary_wacc=True)),
@@ -371,7 +409,7 @@ def build_uncertainty_tables() -> Tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame
                 "p05_pct": p05,
                 "p95_pct": p95,
                 "interval_width_90_pct": width,
-                "rel_half_width": width / (2.0 * med),
+                "rel_half_width": width / (2.0 * med) if med > 0 else np.nan,
             }
         )
     oat_df = pd.DataFrame(oat_rows)
